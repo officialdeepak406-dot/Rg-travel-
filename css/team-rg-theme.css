@@ -396,3 +396,33 @@ section{scroll-margin-top:90px}.cream{background:#eef1f5}.kicker{color:#c28e00}.
   #tempo-gallery .rg-gallery-card img,
   #trips .dest-card img{transition:none}
 }
+
+
+/* TEAM RG premium trust / statistics banner */
+.rg-trust-strip{position:relative;z-index:2;margin:0 auto;padding:0 24px;background:#f7f8fa}
+.rg-trust-inner{width:min(1380px,100%);min-height:132px;margin:-1px auto 0;padding:22px 28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;overflow:hidden;border:1px solid rgba(232,174,22,.52);border-radius:20px;background:linear-gradient(115deg,#07182b 0%,#102b45 55%,#07182b 100%);box-shadow:0 16px 38px rgba(5,20,37,.16);position:relative}
+.rg-trust-inner:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% -35%,rgba(255,193,7,.17),transparent 58%),linear-gradient(90deg,transparent,rgba(255,255,255,.035),transparent)}
+.rg-trust-item{min-width:0;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:4px 16px;position:relative}
+.rg-trust-item+.rg-trust-item:before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:1px;background:linear-gradient(transparent,rgba(255,255,255,.55),transparent)}
+.rg-trust-value{font-family:Manrope,"DM Sans",sans-serif;font-size:clamp(32px,3.2vw,48px);font-weight:800;line-height:1;color:#fff;letter-spacing:-.045em;font-variant-numeric:tabular-nums;text-shadow:0 2px 14px rgba(0,0,0,.2)}
+.rg-trust-item>span:last-child{font-size:clamp(10px,.9vw,13px);font-weight:800;letter-spacing:.095em;line-height:1.35;color:#f7f8fb}
+.rg-trust-stars{font-size:clamp(16px,1.5vw,21px);line-height:1;letter-spacing:3px;color:#ffc629;text-shadow:0 2px 10px rgba(255,190,0,.24)}
+.rg-trust-rating{gap:4px}
+@media(max-width:700px){
+ .rg-trust-strip{padding:0 14px}
+ .rg-trust-inner{min-height:0;padding:16px 10px;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:15px;row-gap:0}
+ .rg-trust-item{min-height:91px;padding:12px 6px;gap:5px}
+ .rg-trust-item:nth-child(3):before{display:none}
+ .rg-trust-item:nth-child(n+3){border-top:1px solid rgba(255,255,255,.16)}
+ .rg-trust-item+.rg-trust-item:before{top:13px;bottom:13px}
+ .rg-trust-value{font-size:clamp(29px,8vw,39px)}
+ .rg-trust-item>span:last-child{font-size:9px;letter-spacing:.075em}
+ .rg-trust-stars{font-size:16px;letter-spacing:2px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .rg-trust-inner{animation:rgTrustReveal .75s cubic-bezier(.2,.7,.2,1) both}
+ .rg-trust-item{animation:rgTrustItem .65s ease both}
+ .rg-trust-item:nth-child(2){animation-delay:.08s}.rg-trust-item:nth-child(3){animation-delay:.16s}.rg-trust-item:nth-child(4){animation-delay:.24s}
+ @keyframes rgTrustReveal{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes rgTrustItem{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+}
