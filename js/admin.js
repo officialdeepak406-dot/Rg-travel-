@@ -26,10 +26,10 @@ function fillForm(c) {
 function previewPath(path) {
   if(!path)return "";
   if(path.startsWith("http://")||path.startsWith("https://")||path.startsWith("/"))return path;
-  return "/"+path.replace(/^\\.\\//,"");
+  return "/"+path.replace("./","");
 }
 function imageCard(title,subtitle,path,target,emptyText) {
-  const preview=path?'<img src="'+esc(previewPath(path))+'" alt="'+esc(title)+'" loading="lazy" onerror="this.style.display=\\'none\\';this.nextElementSibling.hidden=false">':"";
+  const preview=path?'<img src="'+esc(previewPath(path))+'" alt="'+esc(title)+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.hidden=false">':"";
   return '<article class="im-card" data-target="'+esc(target)+'"><div class="im-preview">'+preview+'<div class="im-empty" '+(path?"hidden":"")+'><b>▧</b><span>'+esc(emptyText||"No image selected")+'</span></div><span class="im-source">GITHUB</span></div><div class="im-card-info"><div><b>'+esc(title)+'</b><small>'+esc(subtitle||path||"No image path")+'</small></div></div><div class="im-actions"><label class="im-replace">Replace<input type="file" class="im-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label><button type="button" class="im-remove" data-action="remove">Remove</button></div></article>';
 }
 function categoryTabs() {
@@ -52,7 +52,7 @@ function renderImageManager() {
     cards=imageCard((v.title||key+" Seater")+" · Cover","Fleet card and vehicle detail cover",v.cover||"","cover:"+key);
     cards+=(v.gallery||[]).map((g,i)=>imageCard((v.title||"Vehicle")+" · Image "+String(i+1).padStart(2,"0"),g.label||g.src,g.src,"gallery:"+key+":"+i)).join("");
     count=(v.gallery||[]).length+1;
-    cards+='<article class="im-add-card"><div class="im-add-symbol">＋</div><b>Add another photo</b><small>Add a new image to this vehicle\\'s live gallery.</small><label class="im-add-btn">Upload image<input type="file" class="im-file" data-target="gallery-new:'+esc(key)+'" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label></article>';
+    cards+='<article class="im-add-card"><div class="im-add-symbol">＋</div><b>Add another photo</b><small>Add a new image to this vehicle\'s live gallery.</small><label class="im-add-btn">Upload image<input type="file" class="im-file" data-target="gallery-new:'+esc(key)+'" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label></article>';
   }
   root.innerHTML=categoryTabs()+'<div class="im-section-heading"><div><h4>'+esc(heading)+'</h4><p>'+esc(description)+'</p></div><span class="im-count">'+count+' image slots</span></div><div class="im-grid">'+cards+'</div>';
 }
