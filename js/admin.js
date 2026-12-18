@@ -58,9 +58,9 @@ async function uploadImage(file,field,label) {
   if(file.size>2.5*1024*1024)throw new Error("Please choose an image smaller than 2.5 MB.");
   const reader=new FileReader();
   const dataUrl=await new Promise((resolve,reject)=>{reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error("Could not read image."));reader.readAsDataURL(file);});
-  const old=label.textContent;label.textContent="Uploading…";
+  const textNode=[...label.childNodes].find(node=>node.nodeType===3);const old=textNode?textNode.textContent:"Upload";if(textNode)textNode.textContent="Uploading…";
   try{const result=await request("/api/admin-upload",{method:"POST",body:JSON.stringify({name:file.name,data:dataUrl})});field.value=result.url||result.path;$("saveMessage").textContent="Image uploaded to GitHub. Click Save & publish changes to apply it."; }
-  finally{label.textContent=old;}
+  finally{if(textNode)textNode.textContent=old;}
 }
 document.addEventListener("DOMContentLoaded",async()=>{
   $("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginMessage").textContent="Signing in…";try{await request("/api/admin-login",{method:"POST",body:JSON.stringify({password:$("password").value})});$("password").value="";showDashboard();await loadContent();}catch(err){$("loginMessage").textContent=err.message;}});
