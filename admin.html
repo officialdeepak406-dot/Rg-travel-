@@ -16,7 +16,7 @@
     <a class="side-link active" href="#overview">▦ <span>Dashboard</span></a>
     <a class="side-link" href="#homepage">⌂ <span>Homepage</span></a>
     <a class="side-link" href="#booking">▣ <span>Booking Banner</span></a>
-    <a class="side-link" href="#vehicles">🚐 <span>Vehicle Management</span></a>
+    <a class="side-link" href="#imageManagerSection">▧ <span>Image Manager</span></a>
     <a class="side-link" href="#contact">☎ <span>Contact Details</span></a>
     <a class="side-link" href="#footer">▤ <span>Footer Content</span></a>
     <div class="sidebar-bottom"><a href="/" target="_blank" rel="noopener">↗ View live website</a><button id="logoutBtn" class="logout-btn" hidden>⇥ Sign out</button></div>
@@ -35,6 +35,10 @@
     <section id="dashboardView" hidden>
       <div class="welcome-row"><div><h2>Website content</h2><p>Make your changes below and publish them to the live website.</p></div><span class="status-pill">● Connected to GitHub</span></div>
       <div class="info-banner"><b>How publishing works</b><span>Save changes to GitHub. Vercel will automatically build and publish the update. It may take a minute or two to appear.</span></div>
+      <section class="editor-card image-manager-panel" id="imageManagerSection">
+        <div class="card-heading"><span class="section-icon">▧</span><div><h3>Image Manager</h3><p>Choose a category, preview each image, then replace or remove it. Changes publish to your live website.</p></div></div>
+        <div id="imageManager"><p class="vehicle-loading">Loading your website images…</p></div>
+      </section>
       <form id="contentForm">
         <section class="editor-card" id="homepage"><div class="card-heading"><span class="section-icon">⌂</span><div><h3>Homepage hero</h3><p>Main banner visitors see first.</p></div></div>
           <div class="field-grid"><div class="field full"><label for="heroTitle">Main heading</label><textarea id="heroTitle" rows="2" maxlength="160" required></textarea><small>Use a new line to split the heading into two lines.</small></div>
