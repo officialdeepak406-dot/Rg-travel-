@@ -1,82 +1,114 @@
 const $ = id => document.getElementById(id);
 let siteContent = {};
+let vehicleDraft = [];
+let activeImageCategory = "homepage";
+
 async function request(url, options = {}) {
   const response = await fetch(url, { credentials: "same-origin", ...options, headers: { "Content-Type": "application/json", ...(options.headers || {}) } });
   const data = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(data.error || "Request failed");
   return data;
 }
-function showDashboard() { $("loginView").hidden=true; $("dashboardView").hidden=false; $("logoutBtn").hidden=false; $("pageTitle").textContent="Admin Dashboard"; }
+function showDashboard() { $("loginView").hidden=true; $("dashboardView").hidden=false; $("logoutBtn").hidden=false; $("pageTitle").textContent="Image Manager"; }
 function showLogin() { $("loginView").hidden=false; $("dashboardView").hidden=true; $("logoutBtn").hidden=true; $("pageTitle").textContent="Admin Login"; }
+function esc(s) { return String(s??"").replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch])); }
+function normalizeVehicles(list) {
+  return (Array.isArray(list)?list:[]).map(v=>({...v,gallery:(Array.isArray(v.gallery)?v.gallery:[]).map(g=>Array.isArray(g)?{src:g[0]||"",label:g[1]||"PHOTO"}:{src:g.src||"",label:g.label||"PHOTO"})}));
+}
 function fillForm(c) {
   const hero=c.hero||{}, booking=c.booking||{}, contact=c.contact||{}, footer=c.footer||{};
   $("heroTitle").value=hero.title||""; $("heroEyebrow").value=hero.eyebrow||""; $("heroDescription").value=hero.description||""; $("heroImage").value=hero.image||"";
   $("bookingTitle").value=booking.title||""; $("bookingDescription").value=booking.description||""; $("bookingImage").value=booking.image||"";
   $("whatsapp").value=contact.whatsapp||""; $("phone").value=contact.phone||""; $("footerDescription").value=footer.description||"";
-  renderVehicles(c.vehicles||[]);
+  vehicleDraft=normalizeVehicles(c.vehicles);
+  renderImageManager();
 }
-function esc(s) { return String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch])); }
-function renderVehicles(list) {
-  const root=$("vehicleManager");
-  if(!list.length){root.innerHTML='<p class="vehicle-loading">No vehicles found in website content.</p>';return;}
-  root.innerHTML=list.map((v,i)=>`
-    <article class="vehicle-editor" data-key="${esc(v.key)}">
-      <div class="vehicle-editor-head"><div><span class="vehicle-seat-tag">${esc(v.key)} SEATER</span><h4>${esc(v.title)}</h4></div><span class="vehicle-image-count">${(v.gallery||[]).length} gallery images</span></div>
-      <div class="field-grid">
-        <div class="field"><label>Vehicle name</label><input class="v-title" maxlength="100" value="${esc(v.title)}"></div>
-        <div class="field"><label>Short description</label><input class="v-description" maxlength="240" value="${esc(v.description)}"></div>
-        <div class="field full"><label>Vehicle cover image</label><div class="vehicle-image-row"><input class="v-cover" value="${esc(v.cover)}" placeholder="assets/images/..."><label class="upload-btn">Replace cover<input type="file" class="vehicle-upload" data-target="cover" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label><button type="button" class="small-danger clear-cover">Remove</button></div></div>
-      </div>
-      <div class="vehicle-gallery-head"><div><b>Vehicle gallery</b><small>Add more photos or remove any existing photo.</small></div><button type="button" class="small-add add-gallery">+ Add image</button></div>
-      <div class="vehicle-gallery-list">${(v.gallery||[]).map((g,j)=>galleryRow(g,j)).join("")}</div>
-    </article>`).join("");
+function previewPath(path) {
+  if(!path)return "";
+  if(path.startsWith("http://")||path.startsWith("https://")||path.startsWith("/"))return path;
+  return "/"+path.replace(/^\\.\\//,"");
 }
-function galleryRow(g={},i) {
-  return `<div class="vehicle-gallery-row"><div class="field"><label>Image path</label><input class="g-src" value="${esc(g.src||"")}" placeholder="Upload an image or paste its path"></div><div class="field gallery-label-field"><label>Image label</label><input class="g-label" maxlength="40" value="${esc(g.label||"PHOTO")}"></div><label class="upload-btn gallery-upload-btn">Upload<input type="file" class="vehicle-upload" data-target="gallery" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label><button type="button" class="small-danger remove-gallery">Remove</button></div>`;
+function imageCard(title,subtitle,path,target,emptyText) {
+  const preview=path?'<img src="'+esc(previewPath(path))+'" alt="'+esc(title)+'" loading="lazy" onerror="this.style.display=\\'none\\';this.nextElementSibling.hidden=false">':"";
+  return '<article class="im-card" data-target="'+esc(target)+'"><div class="im-preview">'+preview+'<div class="im-empty" '+(path?"hidden":"")+'><b>▧</b><span>'+esc(emptyText||"No image selected")+'</span></div><span class="im-source">GITHUB</span></div><div class="im-card-info"><div><b>'+esc(title)+'</b><small>'+esc(subtitle||path||"No image path")+'</small></div></div><div class="im-actions"><label class="im-replace">Replace<input type="file" class="im-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label><button type="button" class="im-remove" data-action="remove">Remove</button></div></article>';
+}
+function categoryTabs() {
+  const tabs=[{id:"homepage",label:"Homepage"},{id:"booking",label:"Booking Banner"}].concat(vehicleDraft.map(v=>({id:"vehicle:"+v.key,label:v.key+" Seater"})));
+  return '<div class="im-tabs" role="tablist">'+tabs.map(t=>'<button type="button" class="im-tab '+(activeImageCategory===t.id?"active":"")+'" data-category="'+esc(t.id)+'">'+esc(t.label)+'</button>').join("")+'</div>';
+}
+function renderImageManager() {
+  const root=$("imageManager");if(!root)return;
+  let cards="",heading="",description="",count=1;
+  if(activeImageCategory==="homepage"){
+    heading="Homepage images";description="Main homepage banner image.";
+    cards=imageCard("Homepage hero","Main homepage banner",$("heroImage").value,"hero");
+  } else if(activeImageCategory==="booking"){
+    heading="Booking banner";description="Image displayed above the booking form.";
+    cards=imageCard("Booking banner","Booking section background",$("bookingImage").value,"booking");
+  } else {
+    const key=activeImageCategory.split(":")[1],v=vehicleDraft.find(item=>String(item.key)===key);
+    if(!v){activeImageCategory="homepage";renderImageManager();return;}
+    heading=(v.title||key+" Seater")+" images";description="Replace the cover image or manage every photo in this vehicle's gallery.";
+    cards=imageCard((v.title||key+" Seater")+" · Cover","Fleet card and vehicle detail cover",v.cover||"","cover:"+key);
+    cards+=(v.gallery||[]).map((g,i)=>imageCard((v.title||"Vehicle")+" · Image "+String(i+1).padStart(2,"0"),g.label||g.src,g.src,"gallery:"+key+":"+i)).join("");
+    count=(v.gallery||[]).length+1;
+    cards+='<article class="im-add-card"><div class="im-add-symbol">＋</div><b>Add another photo</b><small>Add a new image to this vehicle\\'s live gallery.</small><label class="im-add-btn">Upload image<input type="file" class="im-file" data-target="gallery-new:'+esc(key)+'" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label></article>';
+  }
+  root.innerHTML=categoryTabs()+'<div class="im-section-heading"><div><h4>'+esc(heading)+'</h4><p>'+esc(description)+'</p></div><span class="im-count">'+count+' image slots</span></div><div class="im-grid">'+cards+'</div>';
 }
 function readForm() {
-  const vehicles=[...document.querySelectorAll(".vehicle-editor")].map(card=>({
-    key:card.dataset.key,
-    title:card.querySelector(".v-title").value.trim(),
-    description:card.querySelector(".v-description").value.trim(),
-    cover:card.querySelector(".v-cover").value.trim(),
-    cardImage:card.querySelector(".v-cover").value.trim(),
-    gallery:[...card.querySelectorAll(".vehicle-gallery-row")].map(row=>({src:row.querySelector(".g-src").value.trim(),label:row.querySelector(".g-label").value.trim()})).filter(g=>g.src)
-  }));
   return {
     ...siteContent,
     hero:{...(siteContent.hero||{}),title:$("heroTitle").value.trim(),eyebrow:$("heroEyebrow").value.trim(),description:$("heroDescription").value.trim(),image:$("heroImage").value.trim()},
     booking:{...(siteContent.booking||{}),title:$("bookingTitle").value.trim(),description:$("bookingDescription").value.trim(),image:$("bookingImage").value.trim()},
     contact:{...(siteContent.contact||{}),whatsapp:$("whatsapp").value.replace(/[^0-9]/g,""),phone:$("phone").value.trim()},
     footer:{...(siteContent.footer||{}),description:$("footerDescription").value.trim()},
-    vehicles
+    vehicles:vehicleDraft.map(v=>({...v,cardImage:v.cover||"",gallery:(v.gallery||[]).filter(g=>g.src).map(g=>({src:g.src,label:g.label||"PHOTO"}))}))
   };
 }
-async function loadContent() { const data=await request("/api/admin-content",{method:"GET"}); siteContent=data.content||{}; fillForm(siteContent); }
-async function uploadImage(file,field,label) {
-  if(!file)return;
+async function loadContent() {
+  const data=await request("/api/admin-content",{method:"GET"});
+  siteContent=data.content||{};
+  fillForm(siteContent);
+}
+async function uploadImage(file) {
+  if(!file)return null;
   if(file.size>2.5*1024*1024)throw new Error("Please choose an image smaller than 2.5 MB.");
   const reader=new FileReader();
   const dataUrl=await new Promise((resolve,reject)=>{reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(new Error("Could not read image."));reader.readAsDataURL(file);});
-  const textNode=[...label.childNodes].find(node=>node.nodeType===3);const old=textNode?textNode.textContent:"Upload";if(textNode)textNode.textContent="Uploading…";
-  try{const result=await request("/api/admin-upload",{method:"POST",body:JSON.stringify({name:file.name,data:dataUrl})});field.value=result.url||result.path;$("saveMessage").textContent="Image uploaded to GitHub. Click Save & publish changes to apply it."; }
-  finally{if(textNode)textNode.textContent=old;}
+  const result=await request("/api/admin-upload",{method:"POST",body:JSON.stringify({name:file.name,data:dataUrl})});
+  return result.url||result.path;
+}
+function updateImageTarget(target,path) {
+  const parts=target.split(":");
+  if(target==="hero")$("heroImage").value=path;
+  else if(target==="booking")$("bookingImage").value=path;
+  else if(parts[0]==="cover"){const v=vehicleDraft.find(item=>String(item.key)===parts[1]);if(v){v.cover=path;v.cardImage=path;}}
+  else if(parts[0]==="gallery"){const v=vehicleDraft.find(item=>String(item.key)===parts[1]);if(v&&v.gallery[Number(parts[2])])v.gallery[Number(parts[2])].src=path;}
+  else if(parts[0]==="gallery-new"){const v=vehicleDraft.find(item=>String(item.key)===parts[1]);if(v)v.gallery.push({src:path,label:"NEW PHOTO"});}
+}
+function removeImageTarget(target) {
+  const parts=target.split(":");
+  if(target==="hero")$("heroImage").value="";
+  else if(target==="booking")$("bookingImage").value="";
+  else if(parts[0]==="cover"){const v=vehicleDraft.find(item=>String(item.key)===parts[1]);if(v){v.cover="";v.cardImage="";}}
+  else if(parts[0]==="gallery"){const v=vehicleDraft.find(item=>String(item.key)===parts[1]);if(v)v.gallery.splice(Number(parts[2]),1);}
 }
 document.addEventListener("DOMContentLoaded",async()=>{
   $("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("loginMessage").textContent="Signing in…";try{await request("/api/admin-login",{method:"POST",body:JSON.stringify({password:$("password").value})});$("password").value="";showDashboard();await loadContent();}catch(err){$("loginMessage").textContent=err.message;}});
   $("contentForm").addEventListener("submit",async e=>{e.preventDefault();const btn=$("saveBtn");btn.disabled=true;$("saveMessage").textContent="Saving to GitHub…";try{const next=readForm();const result=await request("/api/admin-content",{method:"PUT",body:JSON.stringify({content:next})});siteContent=next;$("saveMessage").textContent=result.message||"Saved successfully.";}catch(err){$("saveMessage").textContent=err.message;}finally{btn.disabled=false;}});
   $("logoutBtn").addEventListener("click",async()=>{try{await request("/api/admin-logout",{method:"POST",body:"{}"});}finally{showLogin();}});
-  for(const [inputId,fieldId] of [["heroUpload","heroImage"],["bookingUpload","bookingImage"]]){const input=$(inputId),label=input.closest("label");input.addEventListener("change",async()=>{try{await uploadImage(input.files[0],$(fieldId),label);}catch(err){$("saveMessage").textContent=err.message;}input.value="";});}
-  $("vehicleManager").addEventListener("click",e=>{
-    const card=e.target.closest(".vehicle-editor");if(!card)return;
-    if(e.target.closest(".clear-cover")){card.querySelector(".v-cover").value="";return;}
-    if(e.target.closest(".remove-gallery")){e.target.closest(".vehicle-gallery-row").remove();return;}
-    if(e.target.closest(".add-gallery")){const list=card.querySelector(".vehicle-gallery-list");list.insertAdjacentHTML("beforeend",galleryRow({src:"",label:"NEW PHOTO"}));return;}
+  $("imageManager").addEventListener("click",e=>{
+    const tab=e.target.closest("[data-category]");if(tab){activeImageCategory=tab.dataset.category;renderImageManager();return;}
+    const remove=e.target.closest("[data-action='remove']");if(remove){const card=remove.closest(".im-card");removeImageTarget(card.dataset.target);renderImageManager();$("saveMessage").textContent="Image removed from the pending changes. Click Save & publish changes.";return;}
   });
-  $("vehicleManager").addEventListener("change",async e=>{
-    const input=e.target.closest(".vehicle-upload");if(!input)return;
-    const card=input.closest(".vehicle-editor");const row=input.closest(".vehicle-gallery-row");const field=input.dataset.target==="cover"?card.querySelector(".v-cover"):row.querySelector(".g-src");const label=input.closest("label");
-    try{await uploadImage(input.files[0],field,label);}catch(err){$("saveMessage").textContent=err.message;}input.value="";
+  $("imageManager").addEventListener("change",async e=>{
+    const input=e.target.closest(".im-file");if(!input||!input.files[0])return;
+    const target=input.dataset.target||input.closest(".im-card")?.dataset.target;
+    $("saveMessage").textContent="Uploading image to GitHub…";
+    try{const path=await uploadImage(input.files[0]);updateImageTarget(target,path);renderImageManager();$("saveMessage").textContent="Image uploaded. Click Save & publish changes to apply it to the live website.";}
+    catch(err){$("saveMessage").textContent=err.message;}
+    finally{input.value="";}
   });
   try{await loadContent();showDashboard();}catch(err){showLogin();}
 });
