@@ -1,0 +1,20 @@
+{
+  "hero": {
+    "eyebrow": "PREMIUM TEMPO TRAVELLER RENTALS",
+    "title": "Travel together.\\nTravel beautifully.",
+    "description": "Tempo Travellers | Group Trips | Family Tours | Outstation Travel",
+    "image": "assets/images/site/hero-main.png"
+  },
+  "booking": {
+    "title": "Tell us your date and destination.",
+    "description": "Share four quick details. We’ll prepare your booking request on WhatsApp.",
+    "image": "assets/images/site/tamilnadu-tour.jpg"
+  },
+  "contact": {
+    "whatsapp": "919003085856",
+    "phone": "+91 90030 85856"
+  },
+  "footer": {
+    "description": "Premium group travel from Chennai. Comfortable vehicles, thoughtful service and journeys planned around you."
+  }
+}
