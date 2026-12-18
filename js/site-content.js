@@ -21,9 +21,8 @@
       card.dataset.link="pages/vehicles/"+v.key+"-seater.html";
       const book=card.querySelector(".vehicle-actions .btn.outline");if(book)book.setAttribute("onclick","bookVehicle("+JSON.stringify(v.title||"Vehicle")+")");
     });
-    const leaf=location.pathname.split("/").pop();const match=leaf.match(/^([0-9]+)-seater\\.html$/);
-    if(!match)return;
-    const v=vehicles.find(item=>String(item.key)===match[1]);if(!v)return;
+    const leaf=location.pathname.split("/").pop();if(!leaf.endsWith("-seater.html"))return;
+    const key=leaf.split("-")[0];const v=vehicles.find(item=>String(item.key)===key);if(!v)return;
     const cover=document.querySelector(".preview-hero-image img");
     if(cover&&v.cover){cover.src=assetPath(v.cover,true);cover.alt=v.title||"RG Travel vehicle";}
     setText(document.querySelector(".preview-hero-content h1"),v.title);
