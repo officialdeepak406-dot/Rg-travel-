@@ -1,7 +1,7 @@
 {
   "hero": {
     "eyebrow": "PREMIUM TEMPO TRAVELLER RENTALS",
-    "title": "Travel together.\\nTravel beautifully.",
+    "title": "Travel together.\nTravel beautifully.",
     "description": "Tempo Travellers | Group Trips | Family Tours | Outstation Travel",
     "image": "assets/images/site/hero-main.png"
   },
@@ -16,5 +16,207 @@
   },
   "footer": {
     "description": "Premium group travel from Chennai. Comfortable vehicles, thoughtful service and journeys planned around you."
-  }
+  },
+  "vehicles": [
+    {
+      "key": "5",
+      "title": "Ciaz Sedan",
+      "description": "Premium sedan option for couples, families, airport transfers and small private trips.",
+      "cover": "assets/images/vehicles/5-seater/exterior-01.jpg",
+      "cardImage": "assets/images/vehicles/5-seater/exterior-01.jpg",
+      "gallery": [
+        [
+          "assets/images/vehicles/5-seater/exterior-01.jpg",
+          "EXTERIOR"
+        ],
+        [
+          "assets/images/vehicles/5-seater/exterior-02.jpg",
+          "SIDE PROFILE"
+        ],
+        [
+          "assets/images/vehicles/5-seater/interior-01.jpg",
+          "INTERIOR"
+        ],
+        [
+          "assets/images/vehicles/5-seater/interior-02.jpg",
+          "SEATING"
+        ]
+      ]
+    },
+    {
+      "key": "7",
+      "title": "Innova",
+      "description": "Comfortable family and small-group option for city travel, airport transfers and outstation journeys.",
+      "cover": "assets/images/vehicles/7-seater/exterior-01.jpg",
+      "cardImage": "assets/images/vehicles/7-seater/exterior-01.jpg",
+      "gallery": [
+        [
+          "assets/images/vehicles/7-seater/exterior-01.jpg",
+          "EXTERIOR"
+        ],
+        [
+          "assets/images/vehicles/7-seater/exterior-02.jpg",
+          "SIDE PROFILE"
+        ],
+        [
+          "assets/images/vehicles/7-seater/interior-01.jpg",
+          "INTERIOR"
+        ],
+        [
+          "assets/images/vehicles/7-seater/interior-02.jpg",
+          "SEATING"
+        ]
+      ]
+    },
+    {
+      "key": "12",
+      "title": "12 Seater Urbania Traveller",
+      "description": "A premium small-group travel option for friends, family tours, corporate outings, pilgrimages and private events from Chennai.",
+      "cover": "assets/images/vehicles/12-seater/exterior-01.jpg",
+      "cardImage": "assets/images/site/vehicle-gallery/tempo-exterior-01.jpg",
+      "gallery": [
+        [
+          "assets/images/vehicles/12-seater/exterior-01.jpg",
+          "EXTERIOR"
+        ],
+        [
+          "assets/images/vehicles/12-seater/exterior-02.jpg",
+          "SIDE PROFILE"
+        ],
+        [
+          "assets/images/vehicles/12-seater/interior-01.jpg",
+          "INTERIOR"
+        ],
+        [
+          "assets/images/vehicles/12-seater/interior-02.jpg",
+          "SEATING"
+        ]
+      ]
+    },
+    {
+      "key": "14",
+      "title": "14 Seater Tempo Traveller",
+      "description": "Travel together with RG Tempo Traveller. Our 14 seater option is suitable for family holidays, corporate outings, weddings, pilgrimages and outstation journeys from Chennai.",
+      "cover": "assets/images/site/tempo-side.jpg",
+      "cardImage": "assets/images/site/vehicle-gallery/tempo-exterior-02.jpg",
+      "gallery": [
+        [
+          "assets/images/vehicles/14-seater/exterior-01.jpg",
+          "EXTERIOR"
+        ],
+        [
+          "assets/images/vehicles/14-seater/exterior-02.jpg",
+          "SIDE PROFILE"
+        ],
+        [
+          "assets/images/vehicles/14-seater/interior-01.jpg",
+          "INTERIOR"
+        ],
+        [
+          "assets/images/vehicles/14-seater/interior-02.jpg",
+          "SEATING"
+        ]
+      ]
+    },
+    {
+      "key": "17",
+      "title": "Urbania 17 Seater",
+      "description": "Premium group transport for larger families, tours, corporate travel, events and long-distance journeys.",
+      "cover": "assets/images/vehicles/17-seater/exterior-01.jpg",
+      "cardImage": "assets/images/vehicles/17-seater/exterior-01.jpg",
+      "gallery": [
+        [
+          "assets/images/vehicles/17-seater/exterior-01.jpg",
+          "EXTERIOR"
+        ],
+        [
+          "assets/images/vehicles/17-seater/exterior-02.jpg",
+          "SIDE PROFILE"
+        ],
+        [
+          "assets/images/vehicles/17-seater/interior-01.jpg",
+          "INTERIOR"
+        ],
+        [
+          "assets/images/vehicles/17-seater/interior-02.jpg",
+          "SEATING"
+        ]
+      ]
+    },
+    {
+      "key": "18",
+      "title": "18 Seater Tempo Traveller",
+      "description": "A practical larger-group option for corporate travel, tours, events and long-distance journeys.",
+      "cover": "assets/images/site/tempo-side.jpg",
+      "cardImage": "assets/images/site/tempo-side.jpg",
+      "gallery": [
+        [
+          "assets/images/vehicles/18-seater/exterior-01.jpg",
+          "EXTERIOR"
+        ],
+        [
+          "assets/images/vehicles/18-seater/exterior-02.jpg",
+          "SIDE PROFILE"
+        ],
+        [
+          "assets/images/vehicles/18-seater/interior-01.jpg",
+          "INTERIOR"
+        ],
+        [
+          "assets/images/vehicles/18-seater/interior-02.jpg",
+          "SEATING"
+        ]
+      ]
+    },
+    {
+      "key": "21",
+      "title": "21 Seater Tempo Traveller",
+      "description": "A large-capacity choice for extended tours, corporate teams, pilgrimage groups and organised events.",
+      "cover": "assets/images/vehicles/21-seater/exterior-01.jpg",
+      "cardImage": "assets/images/vehicles/21-seater/exterior-01.jpg",
+      "gallery": [
+        [
+          "assets/images/vehicles/21-seater/exterior-01.jpg",
+          "EXTERIOR"
+        ],
+        [
+          "assets/images/vehicles/21-seater/exterior-02.jpg",
+          "SIDE PROFILE"
+        ],
+        [
+          "assets/images/vehicles/21-seater/interior-01.jpg",
+          "INTERIOR"
+        ],
+        [
+          "assets/images/vehicles/21-seater/interior-02.jpg",
+          "SEATING"
+        ]
+      ]
+    },
+    {
+      "key": "25",
+      "title": "25 Seater Tempo Traveller",
+      "description": "The largest option in this fleet for big groups, events, corporate movement and long-distance tours.",
+      "cover": "assets/images/vehicles/25-seater/exterior-01.jpg",
+      "cardImage": "assets/images/vehicles/25-seater/exterior-01.jpg",
+      "gallery": [
+        [
+          "assets/images/vehicles/25-seater/exterior-01.jpg",
+          "EXTERIOR"
+        ],
+        [
+          "assets/images/vehicles/25-seater/exterior-02.jpg",
+          "SIDE PROFILE"
+        ],
+        [
+          "assets/images/vehicles/25-seater/interior-01.jpg",
+          "INTERIOR"
+        ],
+        [
+          "assets/images/vehicles/25-seater/interior-02.jpg",
+          "SEATING"
+        ]
+      ]
+    }
+  ]
 }
