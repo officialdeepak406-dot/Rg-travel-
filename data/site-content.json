@@ -25,22 +25,22 @@
       "cover": "assets/images/vehicles/5-seater/exterior-01.jpg",
       "cardImage": "assets/images/vehicles/5-seater/exterior-01.jpg",
       "gallery": [
-        [
-          "assets/images/vehicles/5-seater/exterior-01.jpg",
-          "EXTERIOR"
-        ],
-        [
-          "assets/images/vehicles/5-seater/exterior-02.jpg",
-          "SIDE PROFILE"
-        ],
-        [
-          "assets/images/vehicles/5-seater/interior-01.jpg",
-          "INTERIOR"
-        ],
-        [
-          "assets/images/vehicles/5-seater/interior-02.jpg",
-          "SEATING"
-        ]
+        {
+          "src": "assets/images/vehicles/5-seater/exterior-01.jpg",
+          "label": "EXTERIOR"
+        },
+        {
+          "src": "assets/images/vehicles/5-seater/exterior-02.jpg",
+          "label": "SIDE PROFILE"
+        },
+        {
+          "src": "assets/images/vehicles/5-seater/interior-01.jpg",
+          "label": "INTERIOR"
+        },
+        {
+          "src": "assets/images/vehicles/5-seater/interior-02.jpg",
+          "label": "SEATING"
+        }
       ]
     },
     {
@@ -50,22 +50,22 @@
       "cover": "assets/images/vehicles/7-seater/exterior-01.jpg",
       "cardImage": "assets/images/vehicles/7-seater/exterior-01.jpg",
       "gallery": [
-        [
-          "assets/images/vehicles/7-seater/exterior-01.jpg",
-          "EXTERIOR"
-        ],
-        [
-          "assets/images/vehicles/7-seater/exterior-02.jpg",
-          "SIDE PROFILE"
-        ],
-        [
-          "assets/images/vehicles/7-seater/interior-01.jpg",
-          "INTERIOR"
-        ],
-        [
-          "assets/images/vehicles/7-seater/interior-02.jpg",
-          "SEATING"
-        ]
+        {
+          "src": "assets/images/vehicles/7-seater/exterior-01.jpg",
+          "label": "EXTERIOR"
+        },
+        {
+          "src": "assets/images/vehicles/7-seater/exterior-02.jpg",
+          "label": "SIDE PROFILE"
+        },
+        {
+          "src": "assets/images/vehicles/7-seater/interior-01.jpg",
+          "label": "INTERIOR"
+        },
+        {
+          "src": "assets/images/vehicles/7-seater/interior-02.jpg",
+          "label": "SEATING"
+        }
       ]
     },
     {
@@ -75,22 +75,22 @@
       "cover": "assets/images/vehicles/12-seater/exterior-01.jpg",
       "cardImage": "assets/images/site/vehicle-gallery/tempo-exterior-01.jpg",
       "gallery": [
-        [
-          "assets/images/vehicles/12-seater/exterior-01.jpg",
-          "EXTERIOR"
-        ],
-        [
-          "assets/images/vehicles/12-seater/exterior-02.jpg",
-          "SIDE PROFILE"
-        ],
-        [
-          "assets/images/vehicles/12-seater/interior-01.jpg",
-          "INTERIOR"
-        ],
-        [
-          "assets/images/vehicles/12-seater/interior-02.jpg",
-          "SEATING"
-        ]
+        {
+          "src": "assets/images/vehicles/12-seater/exterior-01.jpg",
+          "label": "EXTERIOR"
+        },
+        {
+          "src": "assets/images/vehicles/12-seater/exterior-02.jpg",
+          "label": "SIDE PROFILE"
+        },
+        {
+          "src": "assets/images/vehicles/12-seater/interior-01.jpg",
+          "label": "INTERIOR"
+        },
+        {
+          "src": "assets/images/vehicles/12-seater/interior-02.jpg",
+          "label": "SEATING"
+        }
       ]
     },
     {
@@ -100,22 +100,22 @@
       "cover": "assets/images/site/tempo-side.jpg",
       "cardImage": "assets/images/site/vehicle-gallery/tempo-exterior-02.jpg",
       "gallery": [
-        [
-          "assets/images/vehicles/14-seater/exterior-01.jpg",
-          "EXTERIOR"
-        ],
-        [
-          "assets/images/vehicles/14-seater/exterior-02.jpg",
-          "SIDE PROFILE"
-        ],
-        [
-          "assets/images/vehicles/14-seater/interior-01.jpg",
-          "INTERIOR"
-        ],
-        [
-          "assets/images/vehicles/14-seater/interior-02.jpg",
-          "SEATING"
-        ]
+        {
+          "src": "assets/images/vehicles/14-seater/exterior-01.jpg",
+          "label": "EXTERIOR"
+        },
+        {
+          "src": "assets/images/vehicles/14-seater/exterior-02.jpg",
+          "label": "SIDE PROFILE"
+        },
+        {
+          "src": "assets/images/vehicles/14-seater/interior-01.jpg",
+          "label": "INTERIOR"
+        },
+        {
+          "src": "assets/images/vehicles/14-seater/interior-02.jpg",
+          "label": "SEATING"
+        }
       ]
     },
     {
@@ -125,22 +125,22 @@
       "cover": "assets/images/vehicles/17-seater/exterior-01.jpg",
       "cardImage": "assets/images/vehicles/17-seater/exterior-01.jpg",
       "gallery": [
-        [
-          "assets/images/vehicles/17-seater/exterior-01.jpg",
-          "EXTERIOR"
-        ],
-        [
-          "assets/images/vehicles/17-seater/exterior-02.jpg",
-          "SIDE PROFILE"
-        ],
-        [
-          "assets/images/vehicles/17-seater/interior-01.jpg",
-          "INTERIOR"
-        ],
-        [
-          "assets/images/vehicles/17-seater/interior-02.jpg",
-          "SEATING"
-        ]
+        {
+          "src": "assets/images/vehicles/17-seater/exterior-01.jpg",
+          "label": "EXTERIOR"
+        },
+        {
+          "src": "assets/images/vehicles/17-seater/exterior-02.jpg",
+          "label": "SIDE PROFILE"
+        },
+        {
+          "src": "assets/images/vehicles/17-seater/interior-01.jpg",
+          "label": "INTERIOR"
+        },
+        {
+          "src": "assets/images/vehicles/17-seater/interior-02.jpg",
+          "label": "SEATING"
+        }
       ]
     },
     {
@@ -150,22 +150,22 @@
       "cover": "assets/images/site/tempo-side.jpg",
       "cardImage": "assets/images/site/tempo-side.jpg",
       "gallery": [
-        [
-          "assets/images/vehicles/18-seater/exterior-01.jpg",
-          "EXTERIOR"
-        ],
-        [
-          "assets/images/vehicles/18-seater/exterior-02.jpg",
-          "SIDE PROFILE"
-        ],
-        [
-          "assets/images/vehicles/18-seater/interior-01.jpg",
-          "INTERIOR"
-        ],
-        [
-          "assets/images/vehicles/18-seater/interior-02.jpg",
-          "SEATING"
-        ]
+        {
+          "src": "assets/images/vehicles/18-seater/exterior-01.jpg",
+          "label": "EXTERIOR"
+        },
+        {
+          "src": "assets/images/vehicles/18-seater/exterior-02.jpg",
+          "label": "SIDE PROFILE"
+        },
+        {
+          "src": "assets/images/vehicles/18-seater/interior-01.jpg",
+          "label": "INTERIOR"
+        },
+        {
+          "src": "assets/images/vehicles/18-seater/interior-02.jpg",
+          "label": "SEATING"
+        }
       ]
     },
     {
@@ -175,22 +175,22 @@
       "cover": "assets/images/vehicles/21-seater/exterior-01.jpg",
       "cardImage": "assets/images/vehicles/21-seater/exterior-01.jpg",
       "gallery": [
-        [
-          "assets/images/vehicles/21-seater/exterior-01.jpg",
-          "EXTERIOR"
-        ],
-        [
-          "assets/images/vehicles/21-seater/exterior-02.jpg",
-          "SIDE PROFILE"
-        ],
-        [
-          "assets/images/vehicles/21-seater/interior-01.jpg",
-          "INTERIOR"
-        ],
-        [
-          "assets/images/vehicles/21-seater/interior-02.jpg",
-          "SEATING"
-        ]
+        {
+          "src": "assets/images/vehicles/21-seater/exterior-01.jpg",
+          "label": "EXTERIOR"
+        },
+        {
+          "src": "assets/images/vehicles/21-seater/exterior-02.jpg",
+          "label": "SIDE PROFILE"
+        },
+        {
+          "src": "assets/images/vehicles/21-seater/interior-01.jpg",
+          "label": "INTERIOR"
+        },
+        {
+          "src": "assets/images/vehicles/21-seater/interior-02.jpg",
+          "label": "SEATING"
+        }
       ]
     },
     {
@@ -200,22 +200,22 @@
       "cover": "assets/images/vehicles/25-seater/exterior-01.jpg",
       "cardImage": "assets/images/vehicles/25-seater/exterior-01.jpg",
       "gallery": [
-        [
-          "assets/images/vehicles/25-seater/exterior-01.jpg",
-          "EXTERIOR"
-        ],
-        [
-          "assets/images/vehicles/25-seater/exterior-02.jpg",
-          "SIDE PROFILE"
-        ],
-        [
-          "assets/images/vehicles/25-seater/interior-01.jpg",
-          "INTERIOR"
-        ],
-        [
-          "assets/images/vehicles/25-seater/interior-02.jpg",
-          "SEATING"
-        ]
+        {
+          "src": "assets/images/vehicles/25-seater/exterior-01.jpg",
+          "label": "EXTERIOR"
+        },
+        {
+          "src": "assets/images/vehicles/25-seater/exterior-02.jpg",
+          "label": "SIDE PROFILE"
+        },
+        {
+          "src": "assets/images/vehicles/25-seater/interior-01.jpg",
+          "label": "INTERIOR"
+        },
+        {
+          "src": "assets/images/vehicles/25-seater/interior-02.jpg",
+          "label": "SEATING"
+        }
       ]
     }
   ]
