@@ -229,6 +229,33 @@
 <meta name="twitter:description" content="Book Tempo Traveller and Urbania rentals in Chennai for family holidays, group tours, corporate trips and outstation travel across South India with TEAM RG.">
 <meta name="twitter:image" content="https://rgtravels-mu.vercel.app/assets/images/site/hero-main.png">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"TravelAgency","name":"TEAM RG Travels","url":"https://rgtravels-mu.vercel.app/","description":"Book Tempo Traveller and Urbania rentals in Chennai for family holidays, group tours, corporate trips and outstation travel across South India with TEAM RG.","areaServed":[{"@type":"City","name":"Chennai"},{"@type":"AdministrativeArea","name":"Tamil Nadu"},{"@type":"Country","name":"India"}],"knowsAbout":["Tempo Traveller rental","Urbania rental","Family tours","Group travel","Corporate travel","Outstation tours"]},{"@context":"https://schema.org","@type":"WebSite","name":"TEAM RG Travels","url":"https://rgtravels-mu.vercel.app/","inLanguage":"en-IN"}]</script>
+
+<style id="rg-admin-footer-link">
+  .rg-footer-bottom .rg-admin-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 11px;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 5px;
+    color: rgba(255,255,255,.72);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    text-decoration: none;
+    transition: color .2s ease, border-color .2s ease, background .2s ease;
+  }
+  .rg-footer-bottom .rg-admin-link:hover,
+  .rg-footer-bottom .rg-admin-link:focus-visible {
+    color: #fff;
+    border-color: #c9a96e;
+    background: rgba(201,169,110,.12);
+  }
+  @media (max-width: 600px) {
+    .rg-footer-bottom .rg-admin-link { padding: 5px 9px; font-size: 9px; }
+  }
+</style>
+
 </head>
 <body>
 <header class="nav rg-nav"><div class="container navin"><a class="brand rg-brand" href="#home" aria-label="TEAM RG — Travels in Chennai home"><img class="rg-logo" src="assets/images/team-rg-logo.svg" alt="TEAM RG"><span class="rg-tagline"><i aria-hidden="true"></i><span>TRAVELS IN CHENNAI</span><i aria-hidden="true"></i></span></a><nav class="links"><a href="#fleet">Fleet</a><a href="#tempo-gallery">Vehicle Gallery</a><a href="#trips">Trips</a><a href="#cities">Destinations</a><a href="#tariff">Tariff</a><a class="btn rg-book-nav" href="#booking"><span aria-hidden="true">▣</span> Book a Tempo</a></nav><button class="menu" onclick="toggleMenu()" aria-label="Open menu">☰</button><div class="mobile-menu" id="mobileMenu"><a href="#fleet" onclick="closeMenu()">Fleet</a><a href="#tempo-gallery" onclick="closeMenu()">Vehicle Gallery</a><a href="#trips" onclick="closeMenu()">Trips</a><a href="#cities" onclick="closeMenu()">Destinations</a><a href="#tariff" onclick="closeMenu()">Tariff</a><a href="#booking" onclick="closeMenu()">Book a Tempo</a></div></div></header>
@@ -409,6 +436,7 @@
     <div class="rg-footer-bottom">
       <span>© 2026 Team RG Travel Hub. All rights reserved.</span>
       <span>Made for journeys worth remembering.</span>
+      <a class="rg-admin-link" href="admin.html" aria-label="Admin portal login">Admin Login</a>
     </div>
   </div>
 </footer>
