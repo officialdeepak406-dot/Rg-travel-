@@ -39,11 +39,11 @@
     if(h&&typeof hero.title==="string")h.innerHTML=hero.title.split("\n").map((line,i)=>i?"<br><em>"+escapeHtml(line)+"</em>":escapeHtml(line)).join("");
     setText(document.querySelector(".hero-copy .eyebrow"),hero.eyebrow);
     setText(document.querySelector(".hero-copy > p"),hero.description);
-    const firstSlide=document.querySelector(".hero-slide");if(firstSlide&&hero.image)firstSlide.style.backgroundImage="url('"+safeAsset(hero.image)+"')";
+    const firstSlide=document.querySelector(".hero-slide");if(firstSlide)firstSlide.style.backgroundImage=hero.image?"url("+JSON.stringify(safeAsset(hero.image))+")":"none";
     const booking=c.booking||fallback.booking;
     setText(document.querySelector("#booking .banner-content h3"),booking.title);
     setText(document.querySelector("#booking .banner-content p"),booking.description);
-    const banner=document.querySelector("#booking .banner");if(banner&&booking.image)banner.style.backgroundImage="url('"+safeAsset(booking.image)+"')";
+    const banner=document.querySelector("#booking .banner");if(banner)banner.style.backgroundImage=booking.image?"url("+JSON.stringify(safeAsset(booking.image))+")":"none";
     setText(document.querySelector(".rg-footer-brand p"),(c.footer||fallback.footer).description);
     const contact=c.contact||fallback.contact,wa=String(contact.whatsapp||"").replace(/[^0-9]/g,"");
     if(wa)document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>{try{const u=new URL(a.href);u.pathname="/"+wa;a.href=u.toString();}catch{}});
