@@ -1,6 +1,6 @@
 (function () {
   const fallback = {
-    hero: { eyebrow: "PREMIUM TEMPO TRAVELLER RENTALS", title: "Travel together.\\nTravel beautifully.", description: "Tempo Travellers | Group Trips | Family Tours | Outstation Travel", image: "assets/images/site/hero-main.png" },
+    hero: { eyebrow: "PREMIUM TEMPO TRAVELLER RENTALS", title: "Travel together.\nTravel beautifully.", description: "Tempo Travellers | Group Trips | Family Tours | Outstation Travel", image: "assets/images/site/hero-main.png" },
     booking: { title: "Tell us your date and destination.", description: "Share four quick details. We’ll prepare your booking request on WhatsApp.", image: "assets/images/site/tamilnadu-tour.jpg" },
     contact: { whatsapp: "919003085856", phone: "+91 90030 85856" },
     footer: { description: "Premium group travel from Chennai. Comfortable vehicles, thoughtful service and journeys planned around you." }
@@ -10,7 +10,7 @@
     const c = { ...fallback, ...(data || {}) };
     const hero = c.hero || fallback.hero;
     const h = document.querySelector(".hero-copy h1");
-    if (h && typeof hero.title === "string") h.innerHTML = hero.title.split("\\n").map((line, i) => i ? "<br><em>" + escapeHtml(line) + "</em>" : escapeHtml(line)).join("");
+    if (h && typeof hero.title === "string") h.innerHTML = hero.title.split("\n").map((line, i) => i ? "<br><em>" + escapeHtml(line) + "</em>" : escapeHtml(line)).join("");
     setText(document.querySelector(".hero-copy .eyebrow"), hero.eyebrow);
     setText(document.querySelector(".hero-copy > p"), hero.description);
     const firstSlide = document.querySelector(".hero-slide");
