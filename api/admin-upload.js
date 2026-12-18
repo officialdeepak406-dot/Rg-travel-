@@ -9,7 +9,7 @@ module.exports = async function handler(req, res) {
     const match = data.match(/^data:image\/(png|jpeg|webp|gif);base64,([A-Za-z0-9+/=]+)$/);
     if (!match) return res.status(400).json({ error: "Only PNG, JPG, WEBP and GIF images are supported." });
     const bytes = Buffer.from(match[2], "base64");
-    if (bytes.length > 4 * 1024 * 1024) return res.status(413).json({ error: "Image must be 4 MB or smaller." });
+    if (bytes.length > 2.5 * 1024 * 1024) return res.status(413).json({ error: "Image must be 2.5 MB or smaller." });
     const ext = match[1] === "jpeg" ? "jpg" : match[1];
     const safe = String(name).toLowerCase().replace(/\.[^.]+$/, "").replace(/[^a-z0-9-]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "rg-image";
     const path = `assets/images/uploads/${safe}-${Date.now()}.${ext}`;
