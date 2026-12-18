@@ -15,7 +15,7 @@
     const cards=[...document.querySelectorAll("#fleetSnap .vehicle-card")];
     cards.forEach((card,i)=>{
       const v=vehicles[i];if(!v)return;
-      const img=card.querySelector(".vehicle-photo img");if(img&&v.cardImage){img.src=assetPath(v.cardImage,false);img.alt=v.title||"RG Travel vehicle";}
+      const img=card.querySelector(".vehicle-photo img");if(img){if(v.cardImage)img.src=assetPath(v.cardImage,false);else img.removeAttribute("src");img.alt=v.title||"RG Travel vehicle";}
       setText(card.querySelector(".vehicle-body h3"),v.title);
       setText(card.querySelector(".vehicle-body p"),v.description);
       card.dataset.link="pages/vehicles/"+v.key+"-seater.html";
@@ -24,7 +24,7 @@
     const leaf=location.pathname.split("/").pop();if(!leaf.endsWith("-seater.html"))return;
     const key=leaf.split("-")[0];const v=vehicles.find(item=>String(item.key)===key);if(!v)return;
     const cover=document.querySelector(".preview-hero-image img");
-    if(cover&&v.cover){cover.src=assetPath(v.cover,true);cover.alt=v.title||"RG Travel vehicle";}
+    if(cover){if(v.cover)cover.src=assetPath(v.cover,true);else cover.removeAttribute("src");cover.alt=v.title||"RG Travel vehicle";}
     setText(document.querySelector(".preview-hero-content h1"),v.title);
     setText(document.querySelector(".preview-hero-content > p"),v.description);
     const track=document.querySelector(".preview-gallery-track");
