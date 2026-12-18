@@ -1,6 +1,6 @@
 (function () {
   const fallback = {
-    hero:{eyebrow:"PREMIUM TEMPO TRAVELLER RENTALS",title:"Travel together.\\nTravel beautifully.",description:"Tempo Travellers | Group Trips | Family Tours | Outstation Travel",image:"assets/images/site/hero-main.png"},
+    hero:{eyebrow:"PREMIUM TEMPO TRAVELLER RENTALS",title:"Travel together.\nTravel beautifully.",description:"Tempo Travellers | Group Trips | Family Tours | Outstation Travel",image:"assets/images/site/hero-main.png"},
     booking:{title:"Tell us your date and destination.",description:"Share four quick details. We’ll prepare your booking request on WhatsApp.",image:"assets/images/site/tamilnadu-tour.jpg"},
     contact:{whatsapp:"919003085856",phone:"+91 90030 85856"},
     footer:{description:"Premium group travel from Chennai. Comfortable vehicles, thoughtful service and journeys planned around you."},
@@ -9,7 +9,7 @@
   function setText(el,value){if(el&&typeof value==="string")el.textContent=value;}
   function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
   function safeAsset(s){return String(s||"").replace(/[\\'"]/g,"");}
-  function assetPath(s,detail){const path=safeAsset(s);if(!path)return "";if(/^https?:\\/\\//i.test(path)||path.startsWith("/"))return path;return detail?"../../"+path:path;}
+  function assetPath(s,detail){const path=safeAsset(s);if(!path)return "";if(path.startsWith("http://")||path.startsWith("https://")||path.startsWith("/"))return path;return detail?"../../"+path:path;}
   function applyVehicles(vehicles){
     if(!Array.isArray(vehicles)||!vehicles.length)return;
     const cards=[...document.querySelectorAll("#fleetSnap .vehicle-card")];
@@ -21,7 +21,7 @@
       card.dataset.link="pages/vehicles/"+v.key+"-seater.html";
       const book=card.querySelector(".vehicle-actions .btn.outline");if(book)book.setAttribute("onclick","bookVehicle("+JSON.stringify(v.title||"Vehicle")+")");
     });
-    const match=location.pathname.match(/\\/(\\d+)-seater\\.html$/);
+    const leaf=location.pathname.split("/").pop();const match=leaf.match(/^([0-9]+)-seater\\.html$/);
     if(!match)return;
     const v=vehicles.find(item=>String(item.key)===match[1]);if(!v)return;
     const cover=document.querySelector(".preview-hero-image img");
@@ -37,7 +37,7 @@
   function apply(data){
     const c={...fallback,...(data||{})},hero=c.hero||fallback.hero;
     const h=document.querySelector(".hero-copy h1");
-    if(h&&typeof hero.title==="string")h.innerHTML=hero.title.split("\\n").map((line,i)=>i?"<br><em>"+escapeHtml(line)+"</em>":escapeHtml(line)).join("");
+    if(h&&typeof hero.title==="string")h.innerHTML=hero.title.split("\n").map((line,i)=>i?"<br><em>"+escapeHtml(line)+"</em>":escapeHtml(line)).join("");
     setText(document.querySelector(".hero-copy .eyebrow"),hero.eyebrow);
     setText(document.querySelector(".hero-copy > p"),hero.description);
     const firstSlide=document.querySelector(".hero-slide");if(firstSlide&&hero.image)firstSlide.style.backgroundImage="url('"+safeAsset(hero.image)+"')";
@@ -46,9 +46,9 @@
     setText(document.querySelector("#booking .banner-content p"),booking.description);
     const banner=document.querySelector("#booking .banner");if(banner&&booking.image)banner.style.backgroundImage="url('"+safeAsset(booking.image)+"')";
     setText(document.querySelector(".rg-footer-brand p"),(c.footer||fallback.footer).description);
-    const contact=c.contact||fallback.contact,wa=String(contact.whatsapp||"").replace(/\\D/g,"");
+    const contact=c.contact||fallback.contact,wa=String(contact.whatsapp||"").replace(/[^0-9]/g,"");
     if(wa)document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>{try{const u=new URL(a.href);u.pathname="/"+wa;a.href=u.toString();}catch{}});
-    const phone=String(contact.phone||"");if(phone)document.querySelectorAll('a[href^="tel:"]').forEach(a=>{a.href="tel:"+phone.replace(/[^+\\d]/g,"");if(a.closest(".rg-footer-contact"))a.textContent=phone;});
+    const phone=String(contact.phone||"");if(phone)document.querySelectorAll('a[href^="tel:"]').forEach(a=>{a.href="tel:"+phone.replace(/[^+0-9]/g,"");if(a.closest(".rg-footer-contact"))a.textContent=phone;});
     applyVehicles(c.vehicles);
   }
   fetch("/data/site-content.json",{cache:"no-store"}).then(r=>r.ok?r.json():fallback).then(apply).catch(()=>apply(fallback));
