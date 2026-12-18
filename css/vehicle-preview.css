@@ -263,3 +263,394 @@
  .preview-hero-content{padding-top:20px}
  .preview-hero h1{margin-top:0}
 }
+
+
+/* =========================================================
+   FINAL VEHICLE DETAIL PAGE REFINEMENT
+   Scoped to pages/vehicles/* via vehicle-preview.css.
+   Keeps homepage styles and layout untouched.
+   ========================================================= */
+
+/* Balanced desktop vehicle hero: clear copy column + complete vehicle photo */
+@media (min-width:761px){
+  .preview-hero{
+    height:clamp(390px,32vw,440px);
+    min-height:390px;
+  }
+  .preview-hero-content{
+    width:min(1200px,calc(100% - 56px));
+    padding-top:28px;
+    padding-bottom:34px;
+  }
+  .preview-hero-content>*{max-width:min(470px,43vw)}
+  .preview-hero h1{
+    max-width:470px;
+    font-size:clamp(38px,4.2vw,54px);
+    line-height:1.04;
+    letter-spacing:-1.7px;
+    overflow-wrap:normal;
+  }
+  .preview-hero-content>p{max-width:430px;line-height:1.5}
+  .preview-hero-image{
+    left:47%;
+    right:0;
+    padding:22px clamp(20px,3vw,42px);
+    background:linear-gradient(135deg,#09233d,#0c2c49);
+  }
+  .preview-hero-image img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    object-position:center;
+  }
+}
+
+/* One consistent gallery card system: same footprint, no awkward portrait/landscape jumps */
+.preview-gallery-slider{padding:0 44px 30px}
+.preview-gallery-track{
+  display:flex;
+  align-items:stretch;
+  gap:14px;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+  overscroll-behavior-x:contain;
+}
+.preview-gallery-track .preview-gallery-card,
+.preview-gallery-track .preview-gallery-card.is-portrait,
+.preview-gallery-track .preview-gallery-card.is-landscape,
+.preview-gallery-track .preview-gallery-card.is-square{
+  flex:0 0 calc((100% - 28px)/3);
+  width:auto;
+  height:auto;
+  min-width:0;
+  aspect-ratio:4/3;
+  border-radius:16px;
+  background:#edf1f4;
+  overflow:hidden;
+  scroll-snap-align:start;
+}
+.preview-gallery-track .preview-gallery-card img{
+  display:block;
+  width:100%;
+  height:100%;
+  padding:10px;
+  object-fit:contain;
+  object-position:center;
+  background:#edf1f4;
+  transform:none!important;
+}
+.preview-gallery-track .preview-gallery-card:after{
+  inset:auto 0 0;
+  height:54px;
+  background:linear-gradient(transparent,rgba(2,15,28,.68));
+}
+.preview-gallery-track .preview-gallery-card span{
+  left:15px;
+  bottom:13px;
+  font-size:10px;
+  letter-spacing:.06em;
+}
+.preview-gallery-arrow{top:calc(50% - 15px)}
+
+/* Rate card: clear hierarchy, readable table and aligned desktop columns */
+#tariff{
+  padding:clamp(34px,5vw,58px) 0!important;
+  background:#f8fafc!important;
+}
+#tariff .wrap{
+  width:min(1120px,calc(100% - 56px));
+  margin-inline:auto;
+}
+#tariff .tariff-heading{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:28px;
+  margin-bottom:12px;
+}
+#tariff .tariff-heading>div:first-child{min-width:0;max-width:720px}
+#tariff .tariff-heading h2{
+  margin:8px 0 10px;
+  font-size:clamp(30px,3.5vw,43px);
+  line-height:1.12;
+  letter-spacing:-1.2px;
+}
+#tariff .tariff-heading p{
+  max-width:660px;
+  margin:0;
+  color:#526176;
+  font-size:14px;
+  line-height:1.65;
+}
+#tariff .rg-currency-switch{flex:0 0 auto;margin-bottom:3px}
+#tariff .rg-currency-note{
+  margin:0 0 18px;
+  color:#748195;
+  font-size:11px;
+  line-height:1.5;
+}
+#tariff .tariff-card{
+  display:block;
+  width:100%;
+  min-width:0;
+  padding:0!important;
+  overflow:hidden;
+  border:1px solid #e1e7ed;
+  border-radius:18px;
+  background:#fff;
+  box-shadow:0 12px 30px rgba(7,24,45,.07);
+}
+#tariff .tariff-card-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:18px 24px;
+  background:linear-gradient(110deg,#06182b,#10314e);
+  color:#fff;
+}
+#tariff .tariff-card-top h3{
+  margin:0 0 4px;
+  color:#fff!important;
+  font-size:17px;
+  line-height:1.3;
+}
+#tariff .tariff-card-top p{
+  margin:0;
+  color:#d8e1ea!important;
+  font-size:12px;
+  line-height:1.4;
+}
+#tariff .rate-pill{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:30px;
+  padding:6px 12px;
+  border:1px solid rgba(255,196,0,.55);
+  border-radius:30px;
+  background:rgba(255,196,0,.12);
+  color:#ffcf31;
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.08em;
+}
+#tariff .tariff-table-wrap{
+  width:100%;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+#tariff .tariff-table{
+  width:100%;
+  min-width:520px;
+  border:0;
+  border-collapse:collapse;
+  table-layout:fixed;
+  background:#fff;
+}
+#tariff .tariff-table thead th{
+  padding:15px 20px;
+  background:#f1f5f8;
+  color:#23364b;
+  border-bottom:1px solid #e1e7ed;
+  font-size:12px;
+  font-weight:800;
+  text-align:center;
+  white-space:nowrap;
+}
+#tariff .tariff-table thead th:first-child{
+  width:42%;
+  text-align:left;
+}
+#tariff .tariff-table tbody th,
+#tariff .tariff-table tbody td{
+  padding:16px 20px;
+  border-bottom:1px solid #edf0f3;
+  color:#1a2b40;
+  font-size:14px;
+  line-height:1.4;
+  vertical-align:middle;
+}
+#tariff .tariff-table tbody tr:last-child th,
+#tariff .tariff-table tbody tr:last-child td{border-bottom:0}
+#tariff .tariff-table tbody th{
+  text-align:left;
+  font-weight:700;
+}
+#tariff .tariff-table tbody td{text-align:center}
+#tariff .rate-number{
+  display:inline-block;
+  color:#07182d;
+  font-size:16px;
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+#tariff .rate-unit{
+  display:inline-block;
+  margin-left:4px;
+  color:#65748a;
+  font-size:11px;
+  white-space:nowrap;
+}
+#tariff .tariff-footnote{
+  margin:0;
+  padding:16px 22px;
+  border-top:1px solid #e9edf1;
+  background:#fffaf0;
+  color:#526176;
+  font-size:12px;
+  line-height:1.65;
+}
+#tariff .tariff-footnote strong{color:#10243a}
+#tariff .tariff-allowances{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+  margin-top:14px;
+}
+#tariff .allowance-card{
+  min-width:0;
+  padding:18px 20px;
+  border:1px solid #e1e7ed;
+  border-radius:15px;
+  background:#fff;
+  box-shadow:0 6px 18px rgba(7,24,45,.045);
+}
+#tariff .allowance-card>span{
+  display:block;
+  margin-bottom:7px;
+  color:#68778b;
+  font-size:12px;
+  font-weight:700;
+}
+#tariff .allowance-card>strong{
+  display:block;
+  color:#07182d;
+  font-size:21px;
+  line-height:1.2;
+  font-variant-numeric:tabular-nums;
+}
+#tariff .allowance-card p{
+  margin:7px 0 0;
+  color:#65748a;
+  font-size:11px;
+  line-height:1.55;
+}
+#tariff .tariff-cta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:22px;
+  margin-top:18px;
+  padding:20px 22px;
+  border:1px solid #e1e7ed;
+  border-radius:16px;
+  background:#fff;
+}
+#tariff .tariff-cta>div{min-width:0}
+#tariff .tariff-cta strong{
+  display:block;
+  margin-bottom:5px;
+  color:#10243a;
+  font-size:15px;
+}
+#tariff .tariff-cta p{
+  margin:0;
+  color:#65748a;
+  font-size:12px;
+  line-height:1.55;
+}
+#tariff .tariff-cta .gold-btn{
+  flex:0 0 auto;
+  min-height:44px;
+  padding:0 20px;
+  white-space:nowrap;
+  font-size:12px;
+}
+
+/* Mobile: stack the hero cleanly, show one complete image card at a time */
+@media(max-width:760px){
+  .preview-hero{height:auto;min-height:0}
+  .preview-hero-content{
+    width:calc(100% - 40px);
+    padding:22px 0 24px;
+  }
+  .preview-hero-content>*{max-width:100%}
+  .preview-hero h1{
+    max-width:100%;
+    font-size:clamp(34px,8.8vw,46px);
+    line-height:1.06;
+    letter-spacing:-1.2px;
+  }
+  .preview-hero-content>p{font-size:14px;line-height:1.55}
+  .preview-hero-image{
+    width:100%;
+    height:clamp(210px,62vw,290px);
+    min-height:0;
+    padding:10px 14px;
+    background:#08223a;
+  }
+  .preview-hero-image img{object-fit:contain}
+  .preview-gallery-slider{padding:0 30px 28px}
+  .preview-gallery-track{gap:10px}
+  .preview-gallery-track .preview-gallery-card,
+  .preview-gallery-track .preview-gallery-card.is-portrait,
+  .preview-gallery-track .preview-gallery-card.is-landscape,
+  .preview-gallery-track .preview-gallery-card.is-square{
+    flex:0 0 100%;
+    width:100%;
+    height:auto;
+    aspect-ratio:4/3;
+    border-radius:14px;
+  }
+  .preview-gallery-track .preview-gallery-card img{padding:8px}
+  .preview-gallery-arrow{width:30px;height:30px;top:calc(50% - 15px)}
+  #tariff{padding:30px 0!important}
+  #tariff .wrap{width:calc(100% - 28px)}
+  #tariff .tariff-heading{
+    align-items:flex-start;
+    flex-direction:column;
+    gap:14px;
+    margin-bottom:10px;
+  }
+  #tariff .tariff-heading h2{font-size:clamp(27px,7vw,34px)}
+  #tariff .tariff-heading p{font-size:13px}
+  #tariff .rg-currency-switch{margin:0}
+  #tariff .rg-currency-note{margin:0 0 14px}
+  #tariff .tariff-card{border-radius:14px}
+  #tariff .tariff-card-top{padding:14px 15px}
+  #tariff .tariff-card-top h3{font-size:14px}
+  #tariff .tariff-card-top p{font-size:11px}
+  #tariff .rate-pill{min-height:27px;padding:5px 9px;font-size:9px}
+  #tariff .tariff-table{min-width:0;table-layout:fixed}
+  #tariff .tariff-table thead th{
+    padding:11px 7px;
+    font-size:10px;
+    white-space:normal;
+  }
+  #tariff .tariff-table thead th:first-child{width:43%}
+  #tariff .tariff-table tbody th,
+  #tariff .tariff-table tbody td{
+    padding:13px 7px;
+    font-size:11px;
+    overflow-wrap:anywhere;
+  }
+  #tariff .rate-number{font-size:13px}
+  #tariff .rate-unit{display:block;margin:3px 0 0;font-size:9px}
+  #tariff .tariff-footnote{padding:13px 14px;font-size:11px}
+  #tariff .tariff-allowances{grid-template-columns:1fr;gap:9px;margin-top:10px}
+  #tariff .allowance-card{padding:14px}
+  #tariff .allowance-card>strong{font-size:19px}
+  #tariff .tariff-cta{align-items:stretch;flex-direction:column;gap:13px;padding:15px;margin-top:11px}
+  #tariff .tariff-cta .gold-btn{width:100%;justify-content:center}
+}
+@media(max-width:390px){
+  .preview-hero-content{width:calc(100% - 32px)}
+  .preview-gallery-slider{padding-inline:26px}
+  #tariff .wrap{width:calc(100% - 22px)}
+  #tariff .tariff-table tbody th,
+  #tariff .tariff-table tbody td{padding:11px 5px;font-size:10px}
+  #tariff .rate-number{font-size:12px}
+}
