@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b1727">
+<title>RG Travel Admin | Website Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="admin-shell">
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="RG Travel website"><span class="brand-mark">RG</span><span><b>TEAM RG</b><small>TRAVEL ADMIN</small></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <a class="side-link active" href="#overview">▦ <span>Dashboard</span></a>
+    <a class="side-link" href="#homepage">⌂ <span>Homepage</span></a>
+    <a class="side-link" href="#booking">▣ <span>Booking Banner</span></a>
+    <a class="side-link" href="#contact">☎ <span>Contact Details</span></a>
+    <a class="side-link" href="#footer">▤ <span>Footer Content</span></a>
+    <div class="sidebar-bottom"><a href="/" target="_blank" rel="noopener">↗ View live website</a><button id="logoutBtn" class="logout-btn" hidden>⇥ Sign out</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="top-eyebrow">TEAM RG / WEBSITE CONTROL</span><h1 id="pageTitle">Admin Dashboard</h1></div><span class="secure-tag">● Secure workspace</span></header>
+    <section id="loginView" class="login-wrap">
+      <div class="login-card">
+        <div class="login-emblem">RG</div><span class="top-eyebrow">TEAM RG TRAVELS</span>
+        <h2>Welcome back</h2><p>Sign in to manage your website content.</p>
+        <form id="loginForm"><label for="password">Administrator password</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter your admin password" required minlength="12"><button class="primary-btn" type="submit">Sign in to dashboard <span>→</span></button></form>
+        <div id="loginMessage" class="notice" role="status"></div>
+        <a class="back-link" href="/">← Back to RG Travel website</a>
+      </div>
+    </section>
+    <section id="dashboardView" hidden>
+      <div class="welcome-row"><div><h2>Website content</h2><p>Make your changes below and publish them to the live website.</p></div><span class="status-pill">● Connected to GitHub</span></div>
+      <div class="info-banner"><b>How publishing works</b><span>Save changes to GitHub. Vercel will automatically build and publish the update. It may take a minute or two to appear.</span></div>
+      <form id="contentForm">
+        <section class="editor-card" id="homepage"><div class="card-heading"><span class="section-icon">⌂</span><div><h3>Homepage hero</h3><p>Main banner visitors see first.</p></div></div>
+          <div class="field-grid"><div class="field full"><label for="heroTitle">Main heading</label><textarea id="heroTitle" rows="2" maxlength="160" required></textarea><small>Use a new line to split the heading into two lines.</small></div>
+          <div class="field"><label for="heroEyebrow">Small top label</label><input id="heroEyebrow" maxlength="100"></div><div class="field"><label for="heroDescription">Short description</label><input id="heroDescription" maxlength="220"></div>
+          <div class="field full"><label for="heroImage">Hero image path</label><div class="upload-row"><input id="heroImage" placeholder="assets/images/site/hero-main.png"><label class="upload-btn">Upload image<input type="file" id="heroUpload" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label></div><small>Recommended wide image. Maximum upload size 4 MB.</small></div></div>
+        </section>
+        <section class="editor-card" id="booking"><div class="card-heading"><span class="section-icon">▣</span><div><h3>Booking banner</h3><p>Text and image above the booking form.</p></div></div>
+          <div class="field-grid"><div class="field"><label for="bookingTitle">Banner heading</label><input id="bookingTitle" maxlength="150"></div><div class="field"><label for="bookingDescription">Banner description</label><input id="bookingDescription" maxlength="220"></div>
+          <div class="field full"><label for="bookingImage">Banner image path</label><div class="upload-row"><input id="bookingImage" placeholder="assets/images/site/tamilnadu-tour.jpg"><label class="upload-btn">Upload image<input type="file" id="bookingUpload" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label></div></div></div>
+        </section>
+        <section class="editor-card" id="contact"><div class="card-heading"><span class="section-icon">☎</span><div><h3>Contact details</h3><p>Used by website WhatsApp and call links.</p></div></div>
+          <div class="field-grid"><div class="field"><label for="whatsapp">WhatsApp number</label><input id="whatsapp" inputmode="numeric" placeholder="919003085856"></div><div class="field"><label for="phone">Display phone number</label><input id="phone" type="tel" placeholder="+91 90030 85856"></div></div>
+        </section>
+        <section class="editor-card" id="footer"><div class="card-heading"><span class="section-icon">▤</span><div><h3>Footer description</h3><p>Short introduction shown in the footer.</p></div></div><div class="field"><label for="footerDescription">Footer text</label><textarea id="footerDescription" rows="3" maxlength="300"></textarea></div></section>
+        <div class="save-bar"><span id="saveMessage" role="status">Your edits are not published until you save.</span><button class="primary-btn" id="saveBtn" type="submit">Save & publish changes <span>→</span></button></div>
+      </form>
+    </section>
+    <footer class="admin-footer">TEAM RG TRAVELS · PRIVATE ADMIN AREA</footer>
+  </main>
+</div>
+<script src="js/admin.js" defer></script>
+</body></html>
