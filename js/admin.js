@@ -47,7 +47,7 @@ function readForm() {
     ...siteContent,
     hero:{...(siteContent.hero||{}),title:$("heroTitle").value.trim(),eyebrow:$("heroEyebrow").value.trim(),description:$("heroDescription").value.trim(),image:$("heroImage").value.trim()},
     booking:{...(siteContent.booking||{}),title:$("bookingTitle").value.trim(),description:$("bookingDescription").value.trim(),image:$("bookingImage").value.trim()},
-    contact:{...(siteContent.contact||{}),whatsapp:$("whatsapp").value.replace(/\\D/g,""),phone:$("phone").value.trim()},
+    contact:{...(siteContent.contact||{}),whatsapp:$("whatsapp").value.replace(/[^0-9]/g,""),phone:$("phone").value.trim()},
     footer:{...(siteContent.footer||{}),description:$("footerDescription").value.trim()},
     vehicles
   };
