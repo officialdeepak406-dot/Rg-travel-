@@ -66,7 +66,7 @@ function renderTripDestinationCards() {
 }
 function renderImageManager() {
   const root=$("imageManager");if(!root)return;
-  let cards="",heading="",description="",count=1;
+  let cards="",heading="",description="",count=1,tripDetail=false;
   if(activeImageCategory==="homepage"){
     heading="Homepage images";description="Main homepage banner image.";
     cards=imageCard("Homepage hero","Main homepage banner", $("heroImage").value,"hero");
@@ -86,7 +86,7 @@ function renderImageManager() {
       const item=items.find((x,i)=>String(x.key||i)===String(activeTripKey));
       if(!item){activeTripKey=null;renderImageManager();return;}
       heading=item.title||"Destination image";description="Preview and replace the image used for this destination in the Signature Trips section.";
-      count=1;
+      count=1;tripDetail=true;
       cards='<button type="button" class="im-back" data-trip-back>← Back to all destinations</button><div class="im-detail-layout">'+imageCard(item.title||"Destination",item.label||"Signature Trips destination image",item.src||"","trip:"+String(item.key||items.indexOf(item)))+'<div class="im-detail-copy"><span class="section-kicker">DESTINATION IMAGE</span><h5>'+esc(item.title||"Destination")+'</h5><p>This image appears on the matching destination card on your live RG Travel website. Replacing it keeps the destination title and website layout unchanged.</p><p><b>Current file</b><br>'+esc(item.src||"No image selected")+'</p></div></div>';
     } else {
       heading="SIGNATURE TRIPS · DESTINATIONS";description="Select a city or trip to open its image manager. Each destination has its own preview, replace and remove controls.";
@@ -103,7 +103,7 @@ function renderImageManager() {
     count=(v.gallery||[]).length+2;
     cards+='<article class="im-add-card"><div class="im-add-symbol">＋</div><b>Add another vehicle photo</b><small>Upload an additional photo to this vehicle detail gallery.</small><label class="im-add-btn">Upload image<input type="file" class="im-file" data-target="gallery-new:'+esc(key)+'" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label></article>';
   }
-  root.innerHTML=categoryTabs()+'<div class="im-section-heading"><div><h4>'+esc(heading)+'</h4><p>'+esc(description)+'</p></div><span class="im-count">'+count+' image slots</span></div><div class="im-grid">'+cards+'</div>';
+  root.innerHTML=categoryTabs()+'<div class="im-section-heading"><div><h4>'+esc(heading)+'</h4><p>'+esc(description)+'</p></div><span class="im-count">'+count+' image slots</span></div>'+(tripDetail?'<div class="im-trip-detail">'+cards+'</div>':'<div class="im-grid">'+cards+'</div>');
 }
 function readForm() {
   return {
