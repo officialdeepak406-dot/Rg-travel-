@@ -218,5 +218,163 @@
         }
       ]
     }
-  ]
+  ],
+  "images": {
+    "tempoGallery": [
+      {
+        "key": "tempo-1",
+        "title": "Spacious Seating",
+        "label": "Spacious Tempo Traveller seating and interior",
+        "src": "assets/images/site/vehicle-gallery/tempo-interior-01.jpg"
+      },
+      {
+        "key": "tempo-2",
+        "title": "Music & Entertainment",
+        "label": "Tempo Traveller music and entertainment system",
+        "src": "assets/images/site/vehicle-gallery/tempo-music-01.jpg"
+      },
+      {
+        "key": "tempo-3",
+        "title": "Premium Tempo Design",
+        "label": "TEAM RG premium Tempo Traveller exterior",
+        "src": "assets/images/site/vehicle-gallery/tempo-exterior-01.jpg"
+      },
+      {
+        "key": "tempo-4",
+        "title": "Distinctive Side Profile",
+        "label": "Tempo Traveller side profile",
+        "src": "assets/images/site/vehicle-gallery/tempo-exterior-02.jpg"
+      },
+      {
+        "key": "tempo-5",
+        "title": "Comfortable Cabin",
+        "label": "Tempo Traveller cabin and interior seats",
+        "src": "assets/images/site/vehicle-gallery/tempo-interior-02.jpg"
+      },
+      {
+        "key": "tempo-6",
+        "title": "Seat Details",
+        "label": "Tempo Traveller premium seat details",
+        "src": "assets/images/site/vehicle-gallery/tempo-seats-01.jpg"
+      },
+      {
+        "key": "tempo-7",
+        "title": "DJ Lighting",
+        "label": "Tempo Traveller DJ lighting",
+        "src": "assets/images/site/vehicle-gallery/tempo-dj-01.jpg"
+      },
+      {
+        "key": "tempo-8",
+        "title": "Luggage Space",
+        "label": "Tempo Traveller luggage storage",
+        "src": "assets/images/site/vehicle-gallery/tempo-luggage-01.jpg"
+      }
+    ],
+    "signatureTrips": [
+      {
+        "key": "trip-1",
+        "title": "Madurai Temple Escape",
+        "label": "Madurai Temple Escape",
+        "src": "assets/images/site/madurai.jpg"
+      },
+      {
+        "key": "trip-2",
+        "title": "Madurai + Rameswaram",
+        "label": "Madurai + Rameswaram",
+        "src": "assets/images/site/rameswaram.jpg"
+      },
+      {
+        "key": "trip-3",
+        "title": "Chola Heritage Route",
+        "label": "Chola Heritage Route",
+        "src": "assets/images/site/thanjavur.jpg"
+      },
+      {
+        "key": "trip-4",
+        "title": "Tiruvannamalai Circuit",
+        "label": "Tiruvannamalai Circuit",
+        "src": "assets/images/site/tiruvannamalai.jpg"
+      },
+      {
+        "key": "trip-5",
+        "title": "Trichy & Temple Trail",
+        "label": "Trichy & Temple Trail",
+        "src": "assets/images/site/trichy.jpg"
+      },
+      {
+        "key": "trip-6",
+        "title": "Murugan Temple Circuit",
+        "label": "Murugan Temple Circuit",
+        "src": "assets/images/site/murugan-tour.jpg"
+      },
+      {
+        "key": "trip-7",
+        "title": "Coorg Coffee & Waterfalls",
+        "label": "Coorg Coffee & Waterfalls",
+        "src": "assets/images/destinations/coorg-01.jpg"
+      },
+      {
+        "key": "trip-8",
+        "title": "Chikmagalur Hills Escape",
+        "label": "Chikmagalur Hills Escape",
+        "src": "assets/images/destinations/chikmagalur-01.jpg"
+      },
+      {
+        "key": "trip-9",
+        "title": "Mysuru Royal Heritage",
+        "label": "Mysuru Royal Heritage",
+        "src": "assets/images/destinations/mysuru-01.jpg"
+      },
+      {
+        "key": "trip-10",
+        "title": "Hampi Heritage Journey",
+        "label": "Hampi Heritage Journey",
+        "src": "assets/images/destinations/hampi-01.jpg"
+      },
+      {
+        "key": "trip-11",
+        "title": "Munnar Tea Hills",
+        "label": "Munnar Tea Hills",
+        "src": "assets/images/destinations/munnar-01.jpg"
+      },
+      {
+        "key": "trip-12",
+        "title": "Alleppey Backwater Escape",
+        "label": "Alleppey Backwater Escape",
+        "src": "assets/images/destinations/alleppey-01.jpg"
+      },
+      {
+        "key": "trip-13",
+        "title": "Wayanad Nature Trail",
+        "label": "Wayanad Nature Trail",
+        "src": "assets/images/destinations/wayanad-01.jpg"
+      },
+      {
+        "key": "trip-14",
+        "title": "Thekkady Wildlife Escape",
+        "label": "Thekkady Wildlife Escape",
+        "src": "assets/images/destinations/thekkady-01.jpg"
+      }
+    ],
+    "occasions": [
+      {
+        "key": "occasion-1",
+        "title": "Friends & Family",
+        "label": "",
+        "src": "assets/images/site/occasions/friends-family-cover.webp"
+      },
+      {
+        "key": "occasion-2",
+        "title": "Corporate Travel",
+        "label": "",
+        "src": "assets/images/site/occasions/corporate-travel-cover.webp"
+      },
+      {
+        "key": "occasion-3",
+        "title": "Events & Tours",
+        "label": "",
+        "src": "assets/images/site/occasions/events-tours-cover.webp"
+      }
+    ]
+  }
 }
