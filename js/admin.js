@@ -39,7 +39,7 @@ function previewPath(path) {
   return "/"+path.replace("./","");
 }
 function imageCard(title,subtitle,path,target,emptyText) {
-  const preview=path?'<img src="'+esc(previewPath(path))+'" alt="'+esc(title)+'" loading="lazy" onerror="this.style.display=\\'none\\';this.nextElementSibling.hidden=false">':"";
+  const preview=path?'<img src="'+esc(previewPath(path))+'" alt="'+esc(title)+'" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.hidden=false">':"";
   return '<article class="im-card" data-target="'+esc(target)+'"><div class="im-preview">'+preview+'<div class="im-empty" '+(path?"hidden":"")+'><b>▧</b><span>'+esc(emptyText||"No image selected")+'</span></div><span class="im-source">GITHUB</span></div><div class="im-card-info"><div><b>'+esc(title)+'</b><small>'+esc(subtitle||path||"No image path")+'</small></div></div><div class="im-actions"><label class="im-replace">Replace<input type="file" class="im-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden></label><button type="button" class="im-remove" data-action="remove">Remove</button></div></article>';
 }
 function categoryTabs() {
