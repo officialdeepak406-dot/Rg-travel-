@@ -7,22 +7,22 @@
     vehicles:[]
   };
   function setText(el,value){if(el&&typeof value==="string")el.textContent=value;}
-  function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
-  function safeAsset(s){return String(s||"").replace(/[\\'"]/g,"");}
+  function escapeHtml(s){return String(s??"").replace(/[&<>\"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
+  function safeAsset(s){return String(s||"").replace(/[\\\\'\"]/g,"");}
   function assetPath(s,detail){const path=safeAsset(s);if(!path)return "";if(path.startsWith("http://")||path.startsWith("https://")||path.startsWith("/"))return path;return detail?"../../"+path:path;}
   function applyVehicles(vehicles){
     if(!Array.isArray(vehicles)||!vehicles.length)return;
     const cards=[...document.querySelectorAll("#fleetSnap .vehicle-card")];
     cards.forEach((card,i)=>{
       const v=vehicles[i];if(!v)return;
-      const img=card.querySelector(".vehicle-photo img");if(img){if(v.cardImage)img.src=assetPath(v.cardImage,false);else img.removeAttribute("src");img.alt=v.title||"RG Travel vehicle";}
+      const img=card.querySelector(".vehicle-photo img");if(img){if(v.cardImage||v.cover)img.src=assetPath(v.cardImage||v.cover,false);else img.removeAttribute("src");img.alt=v.title||"RG Travel vehicle";}
       setText(card.querySelector(".vehicle-body h3"),v.title);
       setText(card.querySelector(".vehicle-body p"),v.description);
       card.dataset.link="pages/vehicles/"+v.key+"-seater.html";
       const book=card.querySelector(".vehicle-actions .btn.outline");if(book)book.setAttribute("onclick","bookVehicle("+JSON.stringify(v.title||"Vehicle")+")");
     });
     const leaf=location.pathname.split("/").pop();if(!leaf.endsWith("-seater.html"))return;
-    const key=leaf.split("-")[0];const v=vehicles.find(item=>String(item.key)===key);if(!v)return;
+    const key=leaf.split("-")[0],v=vehicles.find(item=>String(item.key)===key);if(!v)return;
     const cover=document.querySelector(".preview-hero-image img");
     if(cover){if(v.cover)cover.src=assetPath(v.cover,true);else cover.removeAttribute("src");cover.alt=v.title||"RG Travel vehicle";}
     setText(document.querySelector(".preview-hero-content h1"),v.title);
@@ -32,6 +32,15 @@
       track.innerHTML=v.gallery.filter(g=>g&&g.src).map(g=>'<article class="preview-gallery-card"><img src="'+escapeHtml(assetPath(g.src,true))+'" alt="'+escapeHtml((v.title||"Vehicle")+" "+(g.label||"gallery photo"))+'" loading="lazy"><span>'+escapeHtml(g.label||"PHOTO")+'</span></article>').join("");
       track.querySelectorAll("img").forEach(img=>img.addEventListener("load",()=>{if(typeof classifyGalleryImage==="function")classifyGalleryImage(img);}));
     }
+  }
+  function applyImageCollection(selector,items,detail){
+    if(!Array.isArray(items))return;
+    const nodes=[...document.querySelectorAll(selector)];
+    nodes.forEach((img,i)=>{
+      const item=items[i];if(!item)return;
+      if(item.src)img.src=assetPath(item.src,!!detail);else img.removeAttribute("src");
+      if(item.label)img.alt=item.label;
+    });
   }
   function apply(data){
     const c={...fallback,...(data||{})},hero=c.hero||fallback.hero;
@@ -49,6 +58,10 @@
     if(wa)document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>{try{const u=new URL(a.href);u.pathname="/"+wa;a.href=u.toString();}catch{}});
     const phone=String(contact.phone||"");if(phone)document.querySelectorAll('a[href^="tel:"]').forEach(a=>{a.href="tel:"+phone.replace(/[^+0-9]/g,"");if(a.closest(".rg-footer-contact"))a.textContent=phone;});
     applyVehicles(c.vehicles);
+    const images=c.images||{};
+    applyImageCollection("#gallerySnap .rg-gallery-card img",images.tempoGallery,false);
+    applyImageCollection("#tripSnap .dest-card img",images.signatureTrips,false);
+    applyImageCollection("#occasions .occasion-cover",images.occasions,false);
   }
   fetch("/data/site-content.json",{cache:"no-store"}).then(r=>r.ok?r.json():fallback).then(apply).catch(()=>apply(fallback));
 })();
