@@ -9,8 +9,19 @@ function renderVehicles(){const root=$("#vehicleEditors");root.innerHTML="";site
 function renderTempo(){const root=$("#tempoEditors");root.innerHTML="";site.images.tempoGallery.slice(0,7).forEach((item,i)=>root.append(imageSlot("Homepage image "+(i+1)+" · "+item.title,item.src,x=>item.src=x)));}
 function renderTrips(){const root=$("#tripEditors");root.innerHTML="";site.images.signatureTrips.forEach((item,i)=>{item.slug=item.slug||tripSlugs[i];item.detailImage=item.detailImage||item.src;item.gallery=item.gallery||[1,2,3,4].map((n)=>({src:"assets/images/trips/"+item.slug+"/hero-0"+n+".jpg",label:["ROUTE HIGHLIGHT","DESTINATION VIEW","MAIN ATTRACTION","TRAVEL MOMENT"][n-1]}));const details=document.createElement("details");details.className="trip-card";const summary=document.createElement("summary");const name=document.createElement("b");name.textContent=item.title;const count=document.createElement("span");count.textContent="EDIT DESTINATION ↓";summary.append(name,count);const grid=document.createElement("div");grid.className="image-grid";grid.append(imageSlot("Homepage destination card",item.src,x=>item.src=x),imageSlot("Trip page main image",item.detailImage,x=>item.detailImage=x));item.gallery.slice(0,4).forEach((g,j)=>grid.append(imageSlot("Trip gallery "+(j+1),g.src,x=>g.src=x)));details.append(summary,grid);root.append(details);});}
 function render(){renderVehicles();renderTempo();renderTrips();$("#vehicleCount").textContent=site.vehicles.length;}
-async function load(){try{const auth=await api("/api/admin/session");if(!auth.authenticated){$("#loginView").hidden=false;return;}$("#loginView").hidden=true;$("#appView").hidden=false;const data=await api("/api/admin/content");site=data.content;render();}catch(e){notice(e.message,true);}}
-$("#loginForm").addEventListener("submit",async e=>{e.preventDefault();$("#loginError").textContent="";try{await api("/api/admin/session",{method:"POST",body:JSON.stringify({username:$("#username").value,password:$("#password").value})});await load();}catch(err){$("#loginError").textContent=err.message;}});
+async function load(){try{const auth=await api("/api/admin/session");if(!auth.authenticated){$("#loginView").hidden=false;return false;}$("#loginView").hidden=true;$("#appView").hidden=false;const data=await api("/api/admin/content");site=data.content;render();return true;}catch(e){notice(e.message,true);throw e;}}
+$("#loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const error=$("#loginError"),button=$("#loginForm button[type=submit]"),original=button.innerHTML;
+ error.textContent="Checking your login…";
+ button.disabled=true;button.textContent="Signing in…";
+ try{
+  await api("/api/admin/session",{method:"POST",body:JSON.stringify({username:$("#username").value.trim(),password:$("#password").value})});
+  const opened=await load();
+  if(!opened)throw new Error("Login was accepted, but the secure session cookie was not received. Check the Vercel deployment and cookie settings.");
+ }catch(err){error.textContent=err.message||"Unable to sign in. Please try again.";}
+ finally{button.disabled=false;button.innerHTML=original;}
+});
 $("#logoutBtn").addEventListener("click",async()=>{await api("/api/admin/session",{method:"DELETE"});location.reload();});
 document.querySelectorAll("[data-section]").forEach(b=>b.addEventListener("click",()=>showSection(b.dataset.section)));document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showSection(b.dataset.go)));
 async function save(){try{notice("Saving changes to GitHub…");const result=await api("/api/admin/content",{method:"PUT",body:JSON.stringify({content:site})});notice("Saved to GitHub successfully. Vercel will deploy the update automatically.");return result;}catch(e){notice(e.message,true);}}
