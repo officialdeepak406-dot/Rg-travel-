@@ -1,6 +1,7 @@
 const crypto = require("crypto");
 const COOKIE = "rg_admin_session";
 const MAX_AGE = 8 * 60 * 60;
+module.exports.config = { api: { bodyParser: { sizeLimit: "1mb" } } };
 function sign(value) {
   return crypto.createHmac("sha256", process.env.ADMIN_SESSION_SECRET || "").update(value).digest("hex");
 }
@@ -24,13 +25,17 @@ function validSession(req) {
 }
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
+  res.setHeader("Content-Type", "application/json; charset=utf-8");
+  console.log("[rg-admin-session] request", req.method, "bodyParsed", !!req.body);
   if (req.method === "GET") return res.status(200).json({ authenticated: validSession(req) });
   if (req.method === "DELETE") {
     res.setHeader("Set-Cookie", cookieOptions(0));
     return res.status(200).json({ ok: true });
   }
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
-  const { username, password } = req.body || {};
+  let body = req.body || {};
+  if (typeof body === "string") { try { body = JSON.parse(body); } catch (_) { body = {}; } }
+  const { username, password } = body;
   if (!process.env.ADMIN_USERNAME || !process.env.ADMIN_PASSWORD || !process.env.ADMIN_SESSION_SECRET) {
     return res.status(500).json({ error: "Admin login is not configured in Vercel." });
   }
