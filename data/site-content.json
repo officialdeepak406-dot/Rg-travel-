@@ -262,12 +262,6 @@
         "title": "DJ Lighting",
         "label": "Tempo Traveller DJ lighting",
         "src": "assets/images/site/vehicle-gallery/tempo-dj-01.jpg"
-      },
-      {
-        "key": "tempo-8",
-        "title": "Luggage Space",
-        "label": "Tempo Traveller luggage storage",
-        "src": "assets/images/site/vehicle-gallery/tempo-luggage-01.jpg"
       }
     ],
     "signatureTrips": [
@@ -275,85 +269,365 @@
         "key": "trip-1",
         "title": "Madurai Temple Escape",
         "label": "Madurai Temple Escape",
-        "src": "assets/images/site/madurai.jpg"
+        "src": "assets/images/site/madurai.jpg",
+        "slug": "madurai-temple-escape",
+        "detailImage": "assets/images/site/madurai.jpg",
+        "gallery": [
+          {
+            "src": "assets/images/trips/madurai-temple-escape/hero-01.jpg",
+            "label": "ROUTE HIGHLIGHT"
+          },
+          {
+            "src": "assets/images/trips/madurai-temple-escape/hero-02.jpg",
+            "label": "DESTINATION VIEW"
+          },
+          {
+            "src": "assets/images/trips/madurai-temple-escape/place-01.jpg",
+            "label": "MAIN ATTRACTION"
+          },
+          {
+            "src": "assets/images/trips/madurai-temple-escape/place-02.jpg",
+            "label": "TRAVEL MOMENT"
+          }
+        ]
       },
       {
         "key": "trip-2",
         "title": "Madurai + Rameswaram",
         "label": "Madurai + Rameswaram",
-        "src": "assets/images/site/rameswaram.jpg"
+        "src": "assets/images/site/rameswaram.jpg",
+        "slug": "madurai-rameswaram",
+        "detailImage": "assets/images/site/rameswaram.jpg",
+        "gallery": [
+          {
+            "src": "assets/images/trips/madurai-rameswaram/hero-01.jpg",
+            "label": "ROUTE HIGHLIGHT"
+          },
+          {
+            "src": "assets/images/trips/madurai-rameswaram/hero-02.jpg",
+            "label": "DESTINATION VIEW"
+          },
+          {
+            "src": "assets/images/trips/madurai-rameswaram/place-01.jpg",
+            "label": "MAIN ATTRACTION"
+          },
+          {
+            "src": "assets/images/trips/madurai-rameswaram/place-02.jpg",
+            "label": "TRAVEL MOMENT"
+          }
+        ]
       },
       {
         "key": "trip-3",
         "title": "Chola Heritage Route",
         "label": "Chola Heritage Route",
-        "src": "assets/images/site/thanjavur.jpg"
+        "src": "assets/images/site/thanjavur.jpg",
+        "slug": "chola-heritage-route",
+        "detailImage": "assets/images/site/thanjavur.jpg",
+        "gallery": [
+          {
+            "src": "assets/images/trips/chola-heritage-route/hero-01.jpg",
+            "label": "ROUTE HIGHLIGHT"
+          },
+          {
+            "src": "assets/images/trips/chola-heritage-route/hero-02.jpg",
+            "label": "DESTINATION VIEW"
+          },
+          {
+            "src": "assets/images/trips/chola-heritage-route/place-01.jpg",
+            "label": "MAIN ATTRACTION"
+          },
+          {
+            "src": "assets/images/trips/chola-heritage-route/place-02.jpg",
+            "label": "TRAVEL MOMENT"
+          }
+        ]
       },
       {
         "key": "trip-4",
         "title": "Tiruvannamalai Circuit",
         "label": "Tiruvannamalai Circuit",
-        "src": "assets/images/site/tiruvannamalai.jpg"
+        "src": "assets/images/site/tiruvannamalai.jpg",
+        "slug": "tiruvannamalai-circuit",
+        "detailImage": "assets/images/site/tiruvannamalai.jpg",
+        "gallery": [
+          {
+            "src": "assets/images/trips/tiruvannamalai-circuit/hero-01.jpg",
+            "label": "ROUTE HIGHLIGHT"
+          },
+          {
+            "src": "assets/images/trips/tiruvannamalai-circuit/hero-02.jpg",
+            "label": "DESTINATION VIEW"
+          },
+          {
+            "src": "assets/images/trips/tiruvannamalai-circuit/place-01.jpg",
+            "label": "MAIN ATTRACTION"
+          },
+          {
+            "src": "assets/images/trips/tiruvannamalai-circuit/place-02.jpg",
+            "label": "TRAVEL MOMENT"
+          }
+        ]
       },
       {
         "key": "trip-5",
         "title": "Trichy & Temple Trail",
         "label": "Trichy & Temple Trail",
-        "src": "assets/images/site/trichy.jpg"
+        "src": "assets/images/site/trichy.jpg",
+        "slug": "trichy-temple-trail",
+        "detailImage": "assets/images/site/trichy.jpg",
+        "gallery": [
+          {
+            "src": "assets/images/trips/trichy-temple-trail/hero-01.jpg",
+            "label": "ROUTE HIGHLIGHT"
+          },
+          {
+            "src": "assets/images/trips/trichy-temple-trail/hero-02.jpg",
+            "label": "DESTINATION VIEW"
+          },
+          {
+            "src": "assets/images/trips/trichy-temple-trail/place-01.jpg",
+            "label": "MAIN ATTRACTION"
+          },
+          {
+            "src": "assets/images/trips/trichy-temple-trail/place-02.jpg",
+            "label": "TRAVEL MOMENT"
+          }
+        ]
       },
       {
         "key": "trip-6",
         "title": "Murugan Temple Circuit",
         "label": "Murugan Temple Circuit",
-        "src": "assets/images/site/murugan-tour.jpg"
+        "src": "assets/images/site/murugan-tour.jpg",
+        "slug": "murugan-temple-circuit",
+        "detailImage": "assets/images/site/murugan-tour.jpg",
+        "gallery": [
+          {
+            "src": "assets/images/trips/murugan-temple-circuit/hero-01.jpg",
+            "label": "ROUTE HIGHLIGHT"
+          },
+          {
+            "src": "assets/images/trips/murugan-temple-circuit/hero-02.jpg",
+            "label": "DESTINATION VIEW"
+          },
+          {
+            "src": "assets/images/trips/murugan-temple-circuit/place-01.jpg",
+            "label": "MAIN ATTRACTION"
+          },
+          {
+            "src": "assets/images/trips/murugan-temple-circuit/place-02.jpg",
+            "label": "TRAVEL MOMENT"
+          }
+        ]
       },
       {
         "key": "trip-7",
         "title": "Coorg Coffee & Waterfalls",
         "label": "Coorg Coffee & Waterfalls",
-        "src": "assets/images/destinations/coorg-01.jpg"
+        "src": "assets/images/destinations/coorg-01.jpg",
+        "slug": "coorg-coffee-waterfalls",
+        "detailImage": "assets/images/destinations/coorg-01.jpg",
+        "gallery": [
+          {
+            "src": "assets/images/trips/coorg-coffee-waterfalls/hero-01.jpg",
+            "label": "ROUTE HIGHLIGHT"
+          },
+          {
+            "src": "assets/images/trips/coorg-coffee-waterfalls/hero-02.jpg",
+            "label": "DESTINATION VIEW"
+          },
+          {
+            "src": "assets/images/trips/coorg-coffee-waterfalls/place-01.jpg",
+            "label": "MAIN ATTRACTION"
+          },
+          {
+            "src": "assets/images/trips/coorg-coffee-waterfalls/place-02.jpg",
+            "label": "TRAVEL MOMENT"
+          }
+        ]
       },
       {
         "key": "trip-8",
         "title": "Chikmagalur Hills Escape",
         "label": "Chikmagalur Hills Escape",
-        "src": "assets/images/destinations/chikmagalur-01.jpg"
+        "src": "assets/images/destinations/chikmagalur-01.jpg",
+        "slug": "chikmagalur-hills",
+        "detailImage": "assets/images/destinations/chikmagalur-01.jpg",
+        "gallery": [
+          {
+            "src": "assets/images/trips/chikmagalur-hills/hero-01.jpg",
+            "label": "ROUTE HIGHLIGHT"
+          },
+          {
+            "src": "assets/images/trips/chikmagalur-hills/hero-02.jpg",
+            "label": "DESTINATION VIEW"
+          },
+          {
+            "src": "assets/images/trips/chikmagalur-hills/place-01.jpg",
+            "label": "MAIN ATTRACTION"
+          },
+          {
+            "src": "assets/images/trips/chikmagalur-hills/place-02.jpg",
+            "label": "TRAVEL MOMENT"
+          }
+        ]
       },
       {
         "key": "trip-9",
         "title": "Mysuru Royal Heritage",
         "label": "Mysuru Royal Heritage",
-        "src": "assets/images/destinations/mysuru-01.jpg"
+        "src": "assets/images/destinations/mysuru-01.jpg",
+        "slug": "mysuru-royal-heritage",
+        "detailImage": "assets/images/destinations/mysuru-01.jpg",
+        "gallery": [
+          {
+            "src": "assets/images/trips/mysuru-royal-heritage/hero-01.jpg",
+            "label": "ROUTE HIGHLIGHT"
+          },
+          {
+            "src": "assets/images/trips/mysuru-royal-heritage/hero-02.jpg",
+            "label": "DESTINATION VIEW"
+          },
+          {
+            "src": "assets/images/trips/mysuru-royal-heritage/place-01.jpg",
+            "label": "MAIN ATTRACTION"
+          },
+          {
+            "src": "assets/images/trips/mysuru-royal-heritage/place-02.jpg",
+            "label": "TRAVEL MOMENT"
+          }
+        ]
       },
       {
         "key": "trip-10",
         "title": "Hampi Heritage Journey",
         "label": "Hampi Heritage Journey",
-        "src": "assets/images/destinations/hampi-01.jpg"
+        "src": "assets/images/destinations/hampi-01.jpg",
+        "slug": "hampi-heritage",
+        "detailImage": "assets/images/destinations/hampi-01.jpg",
+        "gallery": [
+          {
+            "src": "assets/images/trips/hampi-heritage/hero-01.jpg",
+            "label": "ROUTE HIGHLIGHT"
+          },
+          {
+            "src": "assets/images/trips/hampi-heritage/hero-02.jpg",
+            "label": "DESTINATION VIEW"
+          },
+          {
+            "src": "assets/images/trips/hampi-heritage/place-01.jpg",
+            "label": "MAIN ATTRACTION"
+          },
+          {
+            "src": "assets/images/trips/hampi-heritage/place-02.jpg",
+            "label": "TRAVEL MOMENT"
+          }
+        ]
       },
       {
         "key": "trip-11",
         "title": "Munnar Tea Hills",
         "label": "Munnar Tea Hills",
-        "src": "assets/images/destinations/munnar-01.jpg"
+        "src": "assets/images/destinations/munnar-01.jpg",
+        "slug": "munnar-tea-hills",
+        "detailImage": "assets/images/destinations/munnar-01.jpg",
+        "gallery": [
+          {
+            "src": "assets/images/trips/munnar-tea-hills/hero-01.jpg",
+            "label": "ROUTE HIGHLIGHT"
+          },
+          {
+            "src": "assets/images/trips/munnar-tea-hills/hero-02.jpg",
+            "label": "DESTINATION VIEW"
+          },
+          {
+            "src": "assets/images/trips/munnar-tea-hills/place-01.jpg",
+            "label": "MAIN ATTRACTION"
+          },
+          {
+            "src": "assets/images/trips/munnar-tea-hills/place-02.jpg",
+            "label": "TRAVEL MOMENT"
+          }
+        ]
       },
       {
         "key": "trip-12",
         "title": "Alleppey Backwater Escape",
         "label": "Alleppey Backwater Escape",
-        "src": "assets/images/destinations/alleppey-01.jpg"
+        "src": "assets/images/destinations/alleppey-01.jpg",
+        "slug": "alleppey-backwaters",
+        "detailImage": "assets/images/destinations/alleppey-01.jpg",
+        "gallery": [
+          {
+            "src": "assets/images/trips/alleppey-backwaters/hero-01.jpg",
+            "label": "ROUTE HIGHLIGHT"
+          },
+          {
+            "src": "assets/images/trips/alleppey-backwaters/hero-02.jpg",
+            "label": "DESTINATION VIEW"
+          },
+          {
+            "src": "assets/images/trips/alleppey-backwaters/place-01.jpg",
+            "label": "MAIN ATTRACTION"
+          },
+          {
+            "src": "assets/images/trips/alleppey-backwaters/place-02.jpg",
+            "label": "TRAVEL MOMENT"
+          }
+        ]
       },
       {
         "key": "trip-13",
         "title": "Wayanad Nature Trail",
         "label": "Wayanad Nature Trail",
-        "src": "assets/images/destinations/wayanad-01.jpg"
+        "src": "assets/images/destinations/wayanad-01.jpg",
+        "slug": "wayanad-nature-trail",
+        "detailImage": "assets/images/destinations/wayanad-01.jpg",
+        "gallery": [
+          {
+            "src": "assets/images/trips/wayanad-nature-trail/hero-01.jpg",
+            "label": "ROUTE HIGHLIGHT"
+          },
+          {
+            "src": "assets/images/trips/wayanad-nature-trail/hero-02.jpg",
+            "label": "DESTINATION VIEW"
+          },
+          {
+            "src": "assets/images/trips/wayanad-nature-trail/place-01.jpg",
+            "label": "MAIN ATTRACTION"
+          },
+          {
+            "src": "assets/images/trips/wayanad-nature-trail/place-02.jpg",
+            "label": "TRAVEL MOMENT"
+          }
+        ]
       },
       {
         "key": "trip-14",
         "title": "Thekkady Wildlife Escape",
         "label": "Thekkady Wildlife Escape",
-        "src": "assets/images/destinations/thekkady-01.jpg"
+        "src": "assets/images/destinations/thekkady-01.jpg",
+        "slug": "thekkady-wildlife",
+        "detailImage": "assets/images/destinations/thekkady-01.jpg",
+        "gallery": [
+          {
+            "src": "assets/images/trips/thekkady-wildlife/hero-01.jpg",
+            "label": "ROUTE HIGHLIGHT"
+          },
+          {
+            "src": "assets/images/trips/thekkady-wildlife/hero-02.jpg",
+            "label": "DESTINATION VIEW"
+          },
+          {
+            "src": "assets/images/trips/thekkady-wildlife/place-01.jpg",
+            "label": "MAIN ATTRACTION"
+          },
+          {
+            "src": "assets/images/trips/thekkady-wildlife/place-02.jpg",
+            "label": "TRAVEL MOMENT"
+          }
+        ]
       }
     ],
     "occasions": [
@@ -376,5 +650,55 @@
         "src": "assets/images/site/occasions/events-tours-cover.webp"
       }
     ]
-  }
+  },
+  "rates": [
+    {
+      "key": "5",
+      "vehicle": "Ciaz Sedan",
+      "nonac": null,
+      "ac": null
+    },
+    {
+      "key": "7",
+      "vehicle": "Innova",
+      "nonac": null,
+      "ac": null
+    },
+    {
+      "key": "12",
+      "vehicle": "12 Seater Urbania",
+      "nonac": 21,
+      "ac": 22
+    },
+    {
+      "key": "14",
+      "vehicle": "14 Seater Tempo",
+      "nonac": 21,
+      "ac": 22
+    },
+    {
+      "key": "17",
+      "vehicle": "17 Seater Urbania",
+      "nonac": null,
+      "ac": null
+    },
+    {
+      "key": "18",
+      "vehicle": "18 Seater Tempo",
+      "nonac": 25,
+      "ac": 26
+    },
+    {
+      "key": "21",
+      "vehicle": "21 Seater Tempo",
+      "nonac": 24,
+      "ac": 28
+    },
+    {
+      "key": "25",
+      "vehicle": "25 Seater Tempo",
+      "nonac": 28,
+      "ac": 30
+    }
+  ]
 }
