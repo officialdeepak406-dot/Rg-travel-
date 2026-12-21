@@ -80,10 +80,10 @@ document.querySelectorAll('[data-gallery-slider]').forEach(startPreviewGallery);
 function startGallery(el){const track=el.querySelector('.media-track');if(!track||track.scrollWidth<=track.clientWidth+5)return;let paused=false;let timer=setInterval(()=>{if(paused)return;let next=track.scrollLeft+track.clientWidth*.82;const max=track.scrollWidth-track.clientWidth;if(next>=max-8)next=0;track.scrollTo({left:next,behavior:'smooth'})},Number(el.dataset.autoplay||4200));el.addEventListener('mouseenter',()=>paused=true);el.addEventListener('mouseleave',()=>paused=false);el.addEventListener('touchstart',()=>paused=true,{passive:true});el.addEventListener('touchend',()=>setTimeout(()=>paused=false,1400),{passive:true});}
 document.querySelectorAll('.media-slider').forEach(startGallery);
 fetch('/data/site-content.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{
- const slug=location.pathname.split('/').pop().replace(/\\.html$/,'');
+ const slug=location.pathname.split('/').pop().replace(/\.html$/,'');
  const trip=data&&data.images&&Array.isArray(data.images.signatureTrips)?data.images.signatureTrips.find(item=>item.slug===slug):null;
  if(!trip)return;
- const path=value=>!value?'':(/^https?:\\/\\//.test(value)||value.startsWith('/')?value:'../../'+value);
+ const path=value=>!value?'':(/^https?:\/\//.test(value)||value.startsWith('/')?value:'../../'+value);
  const hero=document.querySelector('.detail-hero .hero-image img');
  if(hero&&trip.detailImage){hero.src=path(trip.detailImage);hero.alt=trip.title||'Trip destination';hero.dataset.fallback=path(trip.detailImage);}
  const images=[...document.querySelectorAll('.media-track .media-card img')];
