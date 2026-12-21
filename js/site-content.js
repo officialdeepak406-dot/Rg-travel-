@@ -42,6 +42,15 @@
       if(item.label)img.alt=item.label;
     });
   }
+  function applyTrips(items){
+    if(!Array.isArray(items))return;
+    const slug=location.pathname.split('/').pop().replace(/\.html$/,'');
+    const trip=items.find(item=>item.slug===slug);if(!trip)return;
+    const hero=document.querySelector('.detail-hero .hero-image img');
+    if(hero&&trip.detailImage){hero.src=assetPath(trip.detailImage,true);hero.alt=trip.title||'Trip destination';hero.dataset.fallback=assetPath(trip.detailImage,true);}
+    const gallery=[...document.querySelectorAll('.media-track .media-card img')];
+    (trip.gallery||[]).slice(0,4).forEach((item,i)=>{if(!gallery[i])return;gallery[i].src=assetPath(item.src,true);gallery[i].alt=item.label||trip.title||'Trip gallery';gallery[i].dataset.fallback=assetPath(trip.detailImage||trip.src,true);});
+  }
   function apply(data){
     const c={...fallback,...(data||{})},hero=c.hero||fallback.hero;
     const h=document.querySelector(".hero-copy h1");
@@ -62,6 +71,7 @@
     applyImageCollection("#gallerySnap .rg-gallery-card img",images.tempoGallery,false);
     applyImageCollection("#tripSnap .dest-card img",images.signatureTrips,false);
     applyImageCollection("#occasions .occasion-cover",images.occasions,false);
+    applyTrips(images.signatureTrips);
   }
   fetch("/data/site-content.json",{cache:"no-store"}).then(r=>r.ok?r.json():fallback).then(apply).catch(()=>apply(fallback));
 })();
