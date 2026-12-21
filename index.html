@@ -257,6 +257,23 @@
   }
 </style>
 
+<style id="rg-admin-login-visibility">
+.rg-premium-footer .rg-admin-login{
+  display:inline-flex!important;align-items:center;justify-content:center;
+  width:auto!important;min-width:0!important;max-width:max-content;
+  margin:22px 0 0 auto!important;padding:12px 22px!important;
+  border:1px solid #ffc400!important;border-radius:999px!important;
+  background:#ffc400!important;color:#07182b!important;
+  font-size:13px!important;font-weight:800!important;line-height:1.2!important;
+  letter-spacing:.02em;text-decoration:none!important;opacity:1!important;
+  box-shadow:0 8px 22px rgba(255,196,0,.2);transition:transform .2s,box-shadow .2s;
+}
+.rg-premium-footer .rg-admin-login:hover,.rg-premium-footer .rg-admin-login:focus-visible{
+  background:#ffd447!important;color:#07182b!important;transform:translateY(-2px);
+  box-shadow:0 12px 28px rgba(255,196,0,.3);outline:2px solid #fff;outline-offset:3px;
+}
+@media(max-width:600px){.rg-premium-footer .rg-admin-login{margin:18px auto 0!important}}
+</style>
 </head>
 <body>
 <header class="nav rg-nav"><div class="container navin"><a class="brand rg-brand" href="#home" aria-label="TEAM RG — Travels in Chennai home"><img class="rg-logo" src="assets/images/team-rg-logo.svg" alt="TEAM RG"><span class="rg-tagline"><i aria-hidden="true"></i><span>TRAVELS IN CHENNAI</span><i aria-hidden="true"></i></span></a><nav class="links"><a href="#fleet">Fleet</a><a href="#tempo-gallery">Vehicle Gallery</a><a href="#trips">Trips</a><a href="#cities">Destinations</a><a href="#tariff">Tariff</a><a class="btn rg-book-nav" href="#booking"><span aria-hidden="true">▣</span> Book a Tempo</a></nav><button class="menu" onclick="toggleMenu()" aria-label="Open menu">☰</button><div class="mobile-menu" id="mobileMenu"><a href="#fleet" onclick="closeMenu()">Fleet</a><a href="#tempo-gallery" onclick="closeMenu()">Vehicle Gallery</a><a href="#trips" onclick="closeMenu()">Trips</a><a href="#cities" onclick="closeMenu()">Destinations</a><a href="#tariff" onclick="closeMenu()">Tariff</a><a href="#booking" onclick="closeMenu()">Book a Tempo</a></div></div></header>
