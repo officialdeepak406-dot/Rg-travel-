@@ -2,6 +2,7 @@ const crypto=require("crypto");
 const COOKIE="rg_admin_session";
 function equal(a,b){const x=Buffer.from(String(a||"")),y=Buffer.from(String(b||""));return x.length===y.length&&crypto.timingSafeEqual(x,y)}
 function authorized(req){const raw=(req.headers.cookie||"").split(";").map(x=>x.trim()).find(x=>x.startsWith(COOKIE+"="));if(!raw)return false;const p=decodeURIComponent(raw.slice(COOKIE.length+1)).split(".");if(p.length!==3||!/^\d+$/.test(p[1])||Number(p[1])<Date.now()/1000)return false;const sig=crypto.createHmac("sha256",process.env.ADMIN_SESSION_SECRET||"").update(p[0]+"."+p[1]).digest("hex");return equal(p[2],sig)&&equal(p[0],process.env.ADMIN_USERNAME)}
+module.exports.config={api:{bodyParser:{sizeLimit:'4mb'}}};
 module.exports=async function(req,res){
  res.setHeader("Cache-Control","no-store");
  if(!authorized(req))return res.status(401).json({error:"Please sign in again."});
@@ -10,8 +11,8 @@ module.exports=async function(req,res){
   const {name,mimeType,base64}=req.body||{};
   const allowed={"image/jpeg":"jpg","image/png":"png","image/webp":"webp"};
   if(!allowed[mimeType])return res.status(400).json({error:"Use JPG, PNG or WebP images."});
-  if(typeof base64!=="string"||base64.length>7_000_000)return res.status(413).json({error:"Image is too large. Please use an image under 5 MB."});
-  const bytes=Buffer.from(base64,"base64");if(!bytes.length||bytes.length>5*1024*1024)return res.status(413).json({error:"Image must be under 5 MB."});
+  if(typeof base64!=="string"||base64.length>4_200_000)return res.status(413).json({error:"Image is too large. Please use an image under 3 MB."});
+  const bytes=Buffer.from(base64,"base64");if(!bytes.length||bytes.length>3*1024*1024)return res.status(413).json({error:"Image must be under 5 MB."});
   const safe=String(name||"image").replace(/\.[^.]+$/,"").toLowerCase().replace(/[^a-z0-9-]+/g,"-").replace(/^-+|-+$/g,"").slice(0,48)||"image";
   const path="assets/images/admin-uploads/"+safe+"-"+Date.now()+"."+allowed[mimeType];
   const owner=process.env.GITHUB_OWNER,repo=process.env.GITHUB_REPO,branch=process.env.GITHUB_BRANCH||"main",token=process.env.GITHUB_TOKEN;
