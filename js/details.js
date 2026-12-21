@@ -79,5 +79,15 @@ function startPreviewGallery(slider){
 document.querySelectorAll('[data-gallery-slider]').forEach(startPreviewGallery);
 function startGallery(el){const track=el.querySelector('.media-track');if(!track||track.scrollWidth<=track.clientWidth+5)return;let paused=false;let timer=setInterval(()=>{if(paused)return;let next=track.scrollLeft+track.clientWidth*.82;const max=track.scrollWidth-track.clientWidth;if(next>=max-8)next=0;track.scrollTo({left:next,behavior:'smooth'})},Number(el.dataset.autoplay||4200));el.addEventListener('mouseenter',()=>paused=true);el.addEventListener('mouseleave',()=>paused=false);el.addEventListener('touchstart',()=>paused=true,{passive:true});el.addEventListener('touchend',()=>setTimeout(()=>paused=false,1400),{passive:true});}
 document.querySelectorAll('.media-slider').forEach(startGallery);
+fetch('/data/site-content.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{
+ const slug=location.pathname.split('/').pop().replace(/\\.html$/,'');
+ const trip=data&&data.images&&Array.isArray(data.images.signatureTrips)?data.images.signatureTrips.find(item=>item.slug===slug):null;
+ if(!trip)return;
+ const path=value=>!value?'':(/^https?:\\/\\//.test(value)||value.startsWith('/')?value:'../../'+value);
+ const hero=document.querySelector('.detail-hero .hero-image img');
+ if(hero&&trip.detailImage){hero.src=path(trip.detailImage);hero.alt=trip.title||'Trip destination';hero.dataset.fallback=path(trip.detailImage);}
+ const images=[...document.querySelectorAll('.media-track .media-card img')];
+ (trip.gallery||[]).slice(0,4).forEach((item,i)=>{if(!images[i])return;images[i].src=path(item.src);images[i].alt=item.label||trip.title||'Trip gallery';images[i].dataset.fallback=path(trip.detailImage||trip.src);});
+}).catch(()=>{});
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});document.querySelectorAll('.section,.day-card,.spec-box,.info-panel,.callback-grid').forEach(e=>{e.style.opacity='0';e.style.transform='translateY(24px)';e.style.transition='opacity .75s cubic-bezier(.16,1,.3,1),transform .85s cubic-bezier(.16,1,.3,1)';revealObserver.observe(e)});document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('.in').forEach(e=>{e.style.opacity='1';e.style.transform='none'}));
 new MutationObserver(()=>document.querySelectorAll('.in').forEach(e=>{e.style.opacity='1';e.style.transform='none'})).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
