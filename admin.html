@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#071426">
+  <meta name="robots" content="noindex,nofollow">
+  <title>RG Admin Studio | TEAM RG Travels</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+  <div id="loginView" class="login-screen">
+    <div class="login-visual">
+      <div class="login-visual-glow"></div>
+      <div class="login-brand">
+        <img src="assets/images/team-rg-logo.svg" alt="TEAM RG">
+        <span>TRAVEL ADMIN STUDIO</span>
+      </div>
+      <div class="login-copy">
+        <span class="eyebrow"><i></i> PRIVATE WEBSITE CONTROL</span>
+        <h1>Your website.<br><em>Your control.</em></h1>
+        <p>Manage vehicle photos, travel galleries, destination images and website pricing from one secure workspace.</p>
+        <div class="login-points"><span>✓ Image previews before publishing</span><span>✓ Fixed website image slots</span><span>✓ GitHub → Vercel publishing</span></div>
+      </div>
+      <div class="login-visual-footer">TEAM RG TRAVELS · CHENNAI</div>
+    </div>
+    <div class="login-panel">
+      <div class="login-card">
+        <div class="login-mobile-brand"><img src="assets/images/team-rg-logo.svg" alt="TEAM RG"></div>
+        <span class="section-kicker">WELCOME BACK</span>
+        <h2>Admin sign in</h2>
+        <p class="muted">Sign in to manage your RG Travel website.</p>
+        <form id="loginForm">
+          <label for="adminUsername">Username</label>
+          <input id="adminUsername" name="username" autocomplete="username" placeholder="Enter admin username" required>
+          <label for="adminPassword">Password</label>
+          <div class="password-wrap"><input id="adminPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter admin password" required><button type="button" id="togglePassword" aria-label="Show password">Show</button></div>
+          <p id="loginError" class="form-error" role="alert"></p>
+          <button class="primary-btn login-submit" type="submit"><span>Sign in to dashboard</span><b>→</b></button>
+        </form>
+        <a class="back-link" href="index.html">← Back to RG Travel website</a>
+        <div class="login-security"><span class="status-dot"></span> Protected admin workspace</div>
+      </div>
+      <div class="login-copyright">© TEAM RG Travels · Private access only</div>
+    </div>
+  </div>
+
+  <div id="adminApp" class="admin-app" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><img src="assets/images/team-rg-logo.svg" alt="TEAM RG"><span>TRAVEL ADMIN STUDIO</span></div>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Admin navigation">
+        <button class="nav-item active" data-section="overview"><span class="nav-icon">▦</span><span>Overview</span></button>
+        <button class="nav-item" data-section="vehicles"><span class="nav-icon">▣</span><span>Vehicle Manager</span><small>8</small></button>
+        <button class="nav-item" data-section="tempo"><span class="nav-icon">▧</span><span>Tempo Gallery</span><small>8</small></button>
+        <button class="nav-item" data-section="trips"><span class="nav-icon">⌖</span><span>Signature Trips</span><small>14</small></button>
+        <button class="nav-item" data-section="homepage"><span class="nav-icon">⌂</span><span>Homepage</span></button>
+        <button class="nav-item" data-section="fares"><span class="nav-icon">₹</span><span>Vehicle Fares</span></button>
+        <button class="nav-item" data-section="settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="index.html" target="_blank" rel="noopener">↗ View live website</a>
+        <div class="connection-state"><i></i><span>GitHub publishing</span></div>
+        <div class="signed-user"><span class="avatar">RG</span><span><b id="signedUsername">Admin</b><small>Administrator</small></span></div>
+        <button id="signOutBtn" class="signout-btn">↪ Sign out</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenuBtn" aria-label="Open navigation">☰</button>
+        <div><span class="topbar-kicker">TEAM RG / WEBSITE CONTROL</span><h1 id="pageTitle">Admin Dashboard</h1><p id="pageSubtitle">Manage your travel website visuals and content.</p></div>
+        <div class="topbar-actions"><span class="secure-pill"><i></i> PRIVATE WORKSPACE</span><a class="outline-btn" href="index.html" target="_blank" rel="noopener">Open Website ↗</a></div>
+      </header>
+
+      <section id="section-overview" class="admin-section active">
+        <div class="section-intro"><div><span class="section-kicker">YOUR WEBSITE AT A GLANCE</span><h2>Good to see you.</h2><p>Choose a section below to update your live RG Travel website.</p></div><span class="github-pill"><i></i> Connected to GitHub</span></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>FLEET IMAGE GROUPS</span><b>▣</b></div><strong>08</strong><small>Vehicle pages</small></article>
+          <article class="stat-card"><div class="stat-top"><span>TEMPO GALLERY</span><b>▧</b></div><strong>08</strong><small>Homepage gallery images</small></article>
+          <article class="stat-card"><div class="stat-top"><span>SIGNATURE TRIPS</span><b>⌖</b></div><strong>14</strong><small>Destination pages</small></article>
+          <article class="stat-card stat-publish"><div class="stat-top"><span>PUBLISHING</span><b>↗</b></div><strong>LIVE</strong><small>GitHub → Vercel</small></article>
+        </div>
+        <div class="publish-note"><span class="note-icon">↗</span><div><b>How publishing works</b><p>Choose an image, preview it, then save. The admin portal updates the existing image in GitHub. Vercel builds the change automatically.</p></div></div>
+        <div class="quick-panel"><div class="panel-heading"><div><span class="section-kicker">VISUAL CONTENT CONTROL</span><h3>Manage your website images</h3><p>Preview every image before replacing it. Your website layout stays intact.</p></div></div><div class="quick-grid">
+          <button class="quick-card" data-go="vehicles"><span class="quick-icon">▣</span><b>Vehicle Manager</b><small>Main photos, detail photos and 4 gallery images for each vehicle.</small><em>Manage vehicles →</em></button>
+          <button class="quick-card" data-go="tempo"><span class="quick-icon">▧</span><b>Tempo Gallery</b><small>Replace the homepage Tempo Traveller gallery photos.</small><em>Manage gallery →</em></button>
+          <button class="quick-card" data-go="trips"><span class="quick-icon">⌖</span><b>Signature Trips</b><small>Choose a city and update its main photo and 4 trip gallery images.</small><em>Manage destinations →</em></button>
+        </div></div>
+        <div class="recent-panel"><div class="panel-heading"><div><span class="section-kicker">PUBLISHING WORKFLOW</span><h3>Safe image replacement</h3></div><span class="small-status">Fixed image slots</span></div><div class="workflow-steps"><div><b>01</b><span>Choose section</span><small>Vehicle, gallery or city</small></div><div><b>02</b><span>Preview image</span><small>Check before saving</small></div><div><b>03</b><span>Publish update</span><small>GitHub commit</small></div><div><b>04</b><span>Website updated</span><small>Vercel deployment</small></div></div></div>
+      </section>
+
+      <section id="section-vehicles" class="admin-section"><div class="section-intro"><div><span class="section-kicker">FLEET IMAGE CONTROL</span><h2>Vehicle Manager</h2><p>Select a vehicle to manage its main photo, detail photo and gallery.</p></div><span class="github-pill"><i></i> Fixed website slots</span></div><div class="manager-layout"><div class="selector-panel"><div class="selector-heading">YOUR FLEET <span>08 VEHICLES</span></div><div id="vehicleList" class="selector-list"></div></div><div class="editor-panel"><div id="vehicleEditor" class="empty-editor"><span>▣</span><h3>Select a vehicle</h3><p>Choose a vehicle from the list to view its image slots.</p></div></div></div></section>
+
+      <section id="section-tempo" class="admin-section"><div class="section-intro"><div><span class="section-kicker">HOMEPAGE GALLERY</span><h2>Tempo Gallery</h2><p>Replace the 8 images shown in the Explore Our Tempo Travellers section.</p></div><span class="github-pill"><i></i> 8 image slots</span></div><div id="tempoGrid" class="image-grid"></div></section>
+
+      <section id="section-trips" class="admin-section"><div class="section-intro"><div><span class="section-kicker">DESTINATION CONTENT</span><h2>Signature Trips</h2><p>Choose a city to edit its homepage card, main page image and 4 trip gallery photos.</p></div><span class="github-pill"><i></i> 14 destinations</span></div><div class="trip-manager"><div class="trip-list-panel"><div class="selector-heading">DESTINATIONS <span>14 CITIES</span></div><div id="tripList" class="trip-list"></div></div><div class="trip-editor" id="tripEditor"><div class="empty-editor"><span>⌖</span><h3>Select a destination</h3><p>Choose one of the 14 destinations to manage its images.</p></div></div></div></section>
+
+      <section id="section-homepage" class="admin-section"><div class="section-intro"><div><span class="section-kicker">FIRST IMPRESSION</span><h2>Homepage Manager</h2><p>Replace the four rotating hero images on the RG Travel homepage.</p></div><span class="github-pill"><i></i> 4 hero slides</span></div><div id="homepageGrid" class="image-grid"></div></section>
+
+      <section id="section-fares" class="admin-section"><div class="section-intro"><div><span class="section-kicker">PRICING CONTROL</span><h2>Vehicle Fares</h2><p>Manage local package, extra-hour, outstation per-kilometre and driver allowance rates.</p></div><span class="github-pill"><i></i> 8 vehicle categories</span></div><div class="fare-notice"><b>Fare editor setup</b><p>The current vehicle pages use different tariff layouts. I’m mapping each existing rate field before enabling publishing here, so a price update changes the correct value and does not overwrite another fare.</p><span>Image manager is the first live module. Fare publishing is the next module.</span></div><div id="fareVehicleList" class="fare-vehicle-list"></div></section>
+
+      <section id="section-settings" class="admin-section"><div class="section-intro"><div><span class="section-kicker">ADMIN CONFIGURATION</span><h2>Settings</h2><p>Private account and publishing information.</p></div></div><div class="settings-grid"><article class="settings-card"><span class="settings-icon">◈</span><h3>Admin account</h3><p>Login credentials are stored as Vercel environment variables. They are not saved in public website files.</p><small>Username and password managed in Vercel settings.</small></article><article class="settings-card"><span class="settings-icon">↗</span><h3>GitHub publishing</h3><p>Approved image slots are committed to the main website repository.</p><small>Repository: officialdeepak406-dot/Rg-travel-</small></article><article class="settings-card"><span class="settings-icon">⌁</span><h3>Automatic deployment</h3><p>After a GitHub commit, Vercel can build and publish the website automatically.</p><small>Check the Vercel deployment status after saving.</small></article></div></section>
+
+      <footer class="admin-footer"><span>TEAM RG TRAVELS · PRIVATE ADMIN STUDIO</span><span>Built for safe website content updates</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="js/admin.js"></script>
+</body>
+</html>
