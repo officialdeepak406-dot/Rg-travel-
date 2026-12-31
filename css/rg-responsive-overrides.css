@@ -380,3 +380,72 @@ form .btn, form button[type="submit"] { width: 100%; }
 /* Fare alignment override */#tariff .tariff-grid{align-items:stretch!important}#tariff .tariff-card{display:flex!important;flex-direction:column!important;height:100%!important}#tariff .tariff-cta{margin-top:auto!important}@media(max-width:760px){#tariff .tariff-grid,#tariff .tariff-conditions{grid-template-columns:1fr!important}}
 
 /* Fare alignment override */#tariff .tariff-grid{align-items:stretch!important}#tariff .tariff-card{display:flex!important;flex-direction:column!important;height:100%!important}#tariff .tariff-cta{margin-top:auto!important}@media(max-width:760px){#tariff .tariff-grid,#tariff .tariff-conditions{grid-template-columns:1fr!important}}
+
+/* =========================================================
+   RG VEHICLE FARE SECTION — FINAL EDGE / SPACING SYSTEM
+   One consistent frame on desktop, tablet and mobile.
+   Keep this block last so older generic responsive rules
+   cannot squeeze the fare cards or remove their gutters.
+   ========================================================= */
+#tariff,
+#tariff *{box-sizing:border-box}
+#tariff{width:100%;overflow:visible;padding:clamp(44px,5vw,76px) 0!important}
+#tariff>.wrap{width:min(100% - 48px,1240px)!important;max-width:1240px!important;margin-inline:auto!important;padding-inline:0!important}
+#tariff .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 28px}
+#tariff .section-head>div{min-width:0}
+#tariff .section-head>p{max-width:430px;margin:0 0 4px;line-height:1.65}
+#tariff .tariff-currency-row{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:8px}
+#tariff .tariff-intro{max-width:780px;margin:0;line-height:1.7}
+#tariff .rg-currency-note{margin:0 0 20px;font-size:12px;line-height:1.5;color:#758195}
+#tariff .tariff-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:20px!important;width:100%;margin:0!important}
+#tariff .tariff-card{width:100%!important;min-width:0!important;min-height:100%;height:100%!important;padding:26px!important;margin:0!important;border:1px solid #e2e7ed!important;border-radius:20px!important;background:#fff!important;box-shadow:0 12px 32px rgba(11,31,51,.065)!important;overflow:hidden!important;display:flex!important;flex-direction:column!important}
+#tariff .tariff-label{margin:0 0 7px;line-height:1.35}
+#tariff .tariff-card h3{margin:0 0 8px!important;min-height:0!important;line-height:1.25!important}
+#tariff .tariff-subtitle{min-height:0!important;margin:0 0 16px!important;line-height:1.5}
+#tariff .tariff-package{width:100%;min-width:0;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:6px 16px!important;padding:16px!important;margin:0 0 4px;border-radius:13px!important}
+#tariff .tariff-package small{min-width:0;line-height:1.45}
+#tariff .tariff-package strong{grid-column:2!important;grid-row:1 / span 2!important;margin:0!important;text-align:right;line-height:1.1!important;font-size:clamp(23px,2.2vw,31px)!important}
+#tariff .tariff-package>span{min-width:0;line-height:1.4}
+#tariff .tariff-divider{height:1px;min-height:1px;background:#edf0f3;margin:0}
+#tariff .tariff-row{width:100%;min-width:0;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:14px!important;padding:13px 2px!important;margin:0!important;border-bottom:1px solid #edf0f3!important}
+#tariff .tariff-row>span{min-width:0;line-height:1.45;overflow-wrap:anywhere}
+#tariff .tariff-row>strong{min-width:max-content;margin:0!important;text-align:right;line-height:1.2!important;font-size:clamp(17px,1.65vw,22px)!important}
+#tariff .tariff-cta{margin-top:auto!important;padding-top:20px!important}
+#tariff .tariff-cta a{min-height:46px;padding:0 22px!important;white-space:nowrap}
+#tariff .tariff-conditions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important;gap:16px!important;margin:20px 0 0!important}
+#tariff .condition-card{width:100%;min-width:0;height:100%;margin:0!important;padding:20px!important;border:1px solid #e4e8ed!important;border-radius:16px!important;background:#fff!important;box-shadow:0 8px 24px rgba(11,31,51,.045)}
+#tariff .condition-card small{line-height:1.4}
+#tariff .condition-card>strong{margin:8px 0!important;line-height:1.2}
+#tariff .condition-card p{line-height:1.65;overflow-wrap:anywhere}
+#tariff .tariff-note{margin:16px 0 0!important;padding:20px!important;border:1px solid #e4e8ed!important;border-radius:15px!important;background:#f8fafc!important;line-height:1.8;overflow-wrap:anywhere}
+#tariff .tariff-callback-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#tariff .tariff-callback-cta a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:#f4bd00;color:#102033;font-weight:800;text-decoration:none}
+@media(max-width:900px){
+ #tariff>.wrap{width:min(100% - 36px,760px)!important}
+ #tariff .section-head{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:22px}
+ #tariff .section-head>p{max-width:620px}
+ #tariff .tariff-grid{gap:14px!important}
+ #tariff .tariff-card{padding:20px!important}
+ #tariff .tariff-conditions{gap:12px!important}
+}
+@media(max-width:650px){
+ #tariff{padding:42px 0!important}
+ #tariff>.wrap{width:calc(100% - 32px)!important;max-width:520px!important}
+ #tariff .tariff-currency-row{align-items:flex-start;flex-direction:column;gap:12px;margin-bottom:8px}
+ #tariff .tariff-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ #tariff .tariff-card{padding:20px!important;border-radius:17px!important}
+ #tariff .tariff-package{padding:14px!important;gap:6px 12px!important}
+ #tariff .tariff-package strong{font-size:25px!important}
+ #tariff .tariff-row{padding:12px 1px!important;gap:10px!important}
+ #tariff .tariff-row>strong{font-size:18px!important}
+ #tariff .tariff-cta{padding-top:18px!important}
+ #tariff .tariff-conditions{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;margin-top:14px!important}
+ #tariff .condition-card{padding:18px!important}
+ #tariff .tariff-note{padding:17px!important;font-size:13px;line-height:1.75}
+}
+@media(max-width:360px){
+ #tariff>.wrap{width:calc(100% - 26px)!important}
+ #tariff .tariff-card{padding:16px!important}
+ #tariff .tariff-package strong{font-size:22px!important}
+ #tariff .tariff-row>strong{font-size:16px!important}
+}
