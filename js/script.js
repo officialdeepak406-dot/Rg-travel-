@@ -20,24 +20,51 @@ Travel Date: ${d.get('date')||'-'}
 Destination: ${d.get('destination')||'-'}
 Pickup: Chennai`;window.open('https://wa.me/919003085856?text='+encodeURIComponent(msg),'_blank','noopener');return false}
 
-/* Destination autocomplete for the four-field booking form. */
+/* Destination autocomplete + Google Maps destination preview. */
 (function(){
  const input=document.getElementById('destinationInput');
  const list=document.getElementById('destinationSuggestions');
+ const preview=document.getElementById('rgLocationPreview');
+ const map=document.getElementById('rgLocationMap');
+ const name=document.getElementById('rgLocationName');
+ const coords=document.getElementById('rgLocationCoords');
+ const directions=document.getElementById('rgLocationDirections');
  if(!input||!list)return;
- const places=['Kerala, India','Kochi, Kerala','Munnar, Kerala','Alleppey, Kerala','Kumarakom, Kerala','Thekkady, Kerala','Wayanad, Kerala','Kovalam, Kerala','Sabarimala, Kerala','Sabarimala Temple, Kerala','Sabarigiri, Kerala','Pamba, Kerala','Ooty, Tamil Nadu','Kodaikanal, Tamil Nadu','Yercaud, Tamil Nadu','Kolli Hills, Tamil Nadu','Rameswaram, Tamil Nadu','Madurai, Tamil Nadu','Kanyakumari, Tamil Nadu','Bengaluru, Karnataka','Mysuru, Karnataka','Coorg, Karnataka','Chikmagalur, Karnataka','Hyderabad, Telangana','Tirupati, Andhra Pradesh','Goa, India'];
- let active=-1;
+ const places=[
+  'Chennai, Tamil Nadu, India','Munnar, Kerala, India','Alleppey, Kerala, India','Kochi, Kerala, India',
+  'Thekkady, Kerala, India','Wayanad, Kerala, India','Kumarakom, Kerala, India','Kovalam, Kerala, India',
+  'Madurai, Tamil Nadu, India','Rameswaram, Tamil Nadu, India','Kanyakumari, Tamil Nadu, India',
+  'Ooty, Tamil Nadu, India','Kodaikanal, Tamil Nadu, India','Yercaud, Tamil Nadu, India','Tiruvannamalai, Tamil Nadu, India',
+  'Thanjavur, Tamil Nadu, India','Trichy, Tamil Nadu, India','Coorg, Karnataka, India',
+  'Mysuru, Karnataka, India','Chikmagalur, Karnataka, India','Hampi, Karnataka, India',
+  'Bengaluru, Karnataka, India','Tirupati, Andhra Pradesh, India','Goa, India'
+ ];
+ let active=-1, debounce;
  function close(){list.classList.remove('open');list.innerHTML='';input.setAttribute('aria-expanded','false');active=-1}
- function choose(value){input.value=value;close();input.focus()}
+ function showLocation(value){
+  const place=String(value||'').trim();
+  if(!place)return;
+  if(preview&&map&&name&&directions){
+   name.textContent=place;
+   coords.textContent='Map preview · Google Maps';
+   map.src='https://maps.google.com/maps?q='+encodeURIComponent(place)+'&output=embed';
+   directions.href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(place)+'&travelmode=driving';
+   preview.hidden=false;
+  }
+ }
+ function choose(value){input.value=value;close();showLocation(value)}
  function render(){
   const q=input.value.trim().toLocaleLowerCase();
   if(q.length<2){close();return}
-  const matches=places.filter(p=>p.toLocaleLowerCase().startsWith(q)||p.toLocaleLowerCase().split(/[, ]+/).some(part=>part.startsWith(q))).slice(0,6);
+  const matches=places.filter(p=>p.toLocaleLowerCase().includes(q)).slice(0,7);
   if(!matches.length){close();return}
-  list.innerHTML=matches.map((p,i)=>'<button type="button" role="option" aria-selected="'+(i===0?'true':'false')+'" data-place="'+p.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'"><span aria-hidden="true">⌖</span>'+p+'</button>').join('');
+  list.innerHTML=matches.map((p,i)=>'<button type="button" role="option" aria-selected="false" data-place="'+p.replace(/&/g,'&amp;').replace(/"/g,'&quot;')+'"><span aria-hidden="true">⌖</span>'+p+'</button>').join('');
   list.classList.add('open');input.setAttribute('aria-expanded','true');active=-1;
  }
- input.addEventListener('input',render);input.addEventListener('focus',render);
+ input.addEventListener('input',()=>{clearTimeout(debounce);render();});
+ input.addEventListener('change',()=>showLocation(input.value));
+ input.addEventListener('blur',()=>{if(input.value.trim())showLocation(input.value.trim());});
+ input.addEventListener('focus',render);
  list.addEventListener('click',e=>{const b=e.target.closest('button[data-place]');if(b)choose(b.dataset.place)});
  input.addEventListener('keydown',e=>{
   const options=[...list.querySelectorAll('button')];
