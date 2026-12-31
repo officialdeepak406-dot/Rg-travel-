@@ -738,3 +738,42 @@
   .preview-gallery-arrow{width:30px;height:30px;top:calc(50% - 15px)}
 }
 @media(prefers-reduced-motion:reduce){.preview-gallery-track{scroll-behavior:auto}}
+
+/* RG fare cards: loaded last, with cache-busting page stylesheet URLs */
+#tariff .tariff-grid > article.tariff-card{
+  box-sizing:border-box!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  width:100%!important;
+  min-width:0!important;
+  height:100%!important;
+  margin:0!important;
+  padding:26px 28px!important;
+  border:1px solid #e2e7ed!important;
+  border-radius:20px!important;
+  overflow:hidden!important;
+}
+#tariff .tariff-grid > article.tariff-card > .tariff-label,
+#tariff .tariff-grid > article.tariff-card > h3,
+#tariff .tariff-grid > article.tariff-card > .tariff-subtitle,
+#tariff .tariff-grid > article.tariff-card > .tariff-package,
+#tariff .tariff-grid > article.tariff-card > .tariff-divider,
+#tariff .tariff-grid > article.tariff-card > .tariff-row,
+#tariff .tariff-grid > article.tariff-card > .tariff-cta{
+  box-sizing:border-box!important;
+  max-width:100%!important;
+}
+#tariff .tariff-grid > article.tariff-card > .tariff-package{padding:15px 16px!important;margin:0 0 5px!important}
+#tariff .tariff-grid > article.tariff-card > .tariff-row{padding:13px 2px!important}
+#tariff .tariff-grid > article.tariff-card > .tariff-cta{margin-top:auto!important;padding-top:20px!important}
+#tariff .tariff-conditions > article.condition-card{box-sizing:border-box!important;min-width:0!important;margin:0!important;padding:20px!important}
+@media(max-width:900px){
+ #tariff .tariff-grid > article.tariff-card{padding:21px!important}
+}
+@media(max-width:650px){
+ #tariff .tariff-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ #tariff .tariff-grid > article.tariff-card{padding:19px!important;border-radius:17px!important}
+ #tariff .tariff-conditions{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+ #tariff .tariff-conditions > article.condition-card{padding:18px!important}
+}
