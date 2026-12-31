@@ -378,3 +378,5 @@ form .btn, form button[type="submit"] { width: 100%; }
 @media(max-width:600px){#rgLocationMap{height:190px}.rg-location-preview-head{align-items:flex-start}}
 
 /* Fare alignment override */#tariff .tariff-grid{align-items:stretch!important}#tariff .tariff-card{display:flex!important;flex-direction:column!important;height:100%!important}#tariff .tariff-cta{margin-top:auto!important}@media(max-width:760px){#tariff .tariff-grid,#tariff .tariff-conditions{grid-template-columns:1fr!important}}
+
+/* Fare alignment override */#tariff .tariff-grid{align-items:stretch!important}#tariff .tariff-card{display:flex!important;flex-direction:column!important;height:100%!important}#tariff .tariff-cta{margin-top:auto!important}@media(max-width:760px){#tariff .tariff-grid,#tariff .tariff-conditions{grid-template-columns:1fr!important}}
