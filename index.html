@@ -216,20 +216,20 @@
 <!-- TEAM RG SEO metadata -->
 <meta name="description" content="Book Tempo Traveller and Urbania rentals in Chennai for family holidays, group tours, corporate trips and outstation travel across South India with TEAM RG.">
 <meta name="keywords" content="tempo traveller rental Chennai, tempo traveller in Chennai, Urbania rental Chennai, outstation travel Chennai, family tour vehicle, group travel, corporate travel, Tamil Nadu tours, Kerala tours, Karnataka tours">
-<link rel="canonical" href="https://rgtravels-mu.vercel.app/">
+<link rel="canonical" href="https://rgtravels.vercel.app/">
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TEAM RG Travels">
 <meta property="og:locale" content="en_IN">
 <meta property="og:title" content="Tempo Traveller Rental in Chennai | TEAM RG Travels">
 <meta property="og:description" content="Book Tempo Traveller and Urbania rentals in Chennai for family holidays, group tours, corporate trips and outstation travel across South India with TEAM RG.">
-<meta property="og:url" content="https://rgtravels-mu.vercel.app/">
-<meta property="og:image" content="https://rgtravels-mu.vercel.app/assets/images/site/hero-main.png">
+<meta property="og:url" content="https://rgtravels.vercel.app/">
+<meta property="og:image" content="https://rgtravels.vercel.app/assets/images/site/hero-main.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tempo Traveller Rental in Chennai | TEAM RG Travels">
 <meta name="twitter:description" content="Book Tempo Traveller and Urbania rentals in Chennai for family holidays, group tours, corporate trips and outstation travel across South India with TEAM RG.">
-<meta name="twitter:image" content="https://rgtravels-mu.vercel.app/assets/images/site/hero-main.png">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TravelAgency","name":"TEAM RG Travels","url":"https://rgtravels-mu.vercel.app/","description":"Book Tempo Traveller and Urbania rentals in Chennai for family holidays, group tours, corporate trips and outstation travel across South India with TEAM RG.","areaServed":[{"@type":"City","name":"Chennai"},{"@type":"AdministrativeArea","name":"Tamil Nadu"},{"@type":"Country","name":"India"}],"knowsAbout":["Tempo Traveller rental","Urbania rental","Family tours","Group travel","Corporate travel","Outstation tours"]},{"@context":"https://schema.org","@type":"WebSite","name":"TEAM RG Travels","url":"https://rgtravels-mu.vercel.app/","inLanguage":"en-IN"}]</script>
+<meta name="twitter:image" content="https://rgtravels.vercel.app/assets/images/site/hero-main.png">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"TravelAgency","name":"TEAM RG Travels","url":"https://rgtravels.vercel.app/","description":"Book Tempo Traveller and Urbania rentals in Chennai for family holidays, group tours, corporate trips and outstation travel across South India with TEAM RG.","areaServed":[{"@type":"City","name":"Chennai"},{"@type":"AdministrativeArea","name":"Tamil Nadu"},{"@type":"Country","name":"India"}],"knowsAbout":["Tempo Traveller rental","Urbania rental","Family tours","Group travel","Corporate travel","Outstation tours"]},{"@context":"https://schema.org","@type":"WebSite","name":"TEAM RG Travels","url":"https://rgtravels.vercel.app/","inLanguage":"en-IN"}]</script>
 
 <style id="rg-admin-footer-link">
   .rg-footer-bottom .rg-admin-link {
@@ -392,7 +392,14 @@
         <div class="field"><label for="bookingName">Your name</label><input id="bookingName" name="name" placeholder="Enter your name" autocomplete="name" required></div>
         <div class="field"><label for="bookingPhone">WhatsApp / Phone</label><input id="bookingPhone" name="phone" type="tel" placeholder="+91 mobile number" autocomplete="tel" inputmode="tel" required></div>
         <div class="field"><label for="bookingDate">Travel date</label><input id="bookingDate" name="date" type="date" required></div>
-        <div class="field rg-destination-wrap"><label for="destinationInput">Destination</label><input id="destinationInput" name="destination" placeholder="Start typing a destination..." autocomplete="off" aria-autocomplete="list" aria-controls="destinationSuggestions" aria-expanded="false" required><div class="rg-destination-suggestions" id="destinationSuggestions" role="listbox" aria-label="Destination suggestions"></div></div>
+        <div class="field rg-destination-wrap"><label for="destinationInput">Destination</label><input id="destinationInput" name="destination" placeholder="Start typing a destination..." autocomplete="off" aria-autocomplete="list" aria-controls="destinationSuggestions" aria-expanded="false" required><div class="rg-destination-suggestions" id="destinationSuggestions" role="listbox" aria-label="Destination suggestions"></div>
+<div class="rg-location-preview" id="rgLocationPreview" hidden aria-live="polite">
+  <div class="rg-location-preview-head">
+    <div><strong id="rgLocationName">Selected destination</strong><small id="rgLocationCoords">Location preview</small></div>
+    <a id="rgLocationDirections" href="#" target="_blank" rel="noopener">Open directions ↗</a>
+  </div>
+  <iframe id="rgLocationMap" title="Selected destination map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+</div></div>
         <input type="hidden" id="bookingVehicle" name="vehicle" value="">
         <div class="rg-booking-actions" style="grid-column:1/-1">
           <button class="btn rg-submit-btn" type="submit"><span aria-hidden="true">◉</span> Send Booking Request on WhatsApp <span aria-hidden="true">→</span></button>
