@@ -51,7 +51,7 @@
     </div>
 
     <div class="tariff-currency-row">
-      <p class="tariff-intro">Local package rates, extra-hour charges, driver bata and hill-station charges follow the same tariff structure as the other vehicle pages. Only the outstation per-kilometre rate changes by vehicle category.</p>
+      <p class="tariff-intro" data-rg-fare-copy="intro">Local package rates, extra-hour charges, driver bata and hill-station charges follow the same tariff structure as the other vehicle pages. Only the outstation per-kilometre rate changes by vehicle category.</p>
       <div class="rg-currency-switch" data-rg-currency-switch role="group" aria-label="Choose price currency">
         <button type="button" data-currency="INR" aria-pressed="true">₹ INR</button>
         <button type="button" data-currency="USD" aria-pressed="false">$ USD</button>
@@ -65,13 +65,13 @@
         <h3>Non-AC Tempo Traveller</h3>
         <p class="tariff-subtitle">17 passenger capacity</p>
         <div class="tariff-package">
-          <small>Local package · 5 hours / 50 km</small>
+          <small>Local package · <span data-rg-fare-copy="localPackage">5 hours / 50 km</span></small>
           <strong data-rg-price data-inr="4000">₹4000</strong>
           <span>Local rental package</span>
         </div>
         <div class="tariff-divider"></div>
         <div class="tariff-row"><span>Extra hour</span><strong data-rg-price data-inr="450">₹450</strong></div>
-        <div class="tariff-row"><span>Outstation per km</span><strong><span data-rg-price data-inr="25">₹25</span> / km</strong></div>
+        <div class="tariff-row"><span>Outstation per km</span><strong><span data-rg-price data-rg-fare="localNonac" data-inr="25">₹25</span> / km</strong></div>
         <div class="tariff-row"><span>Driver bata</span><strong data-rg-price data-inr="800">₹7800</strong></div>
         <div class="tariff-row"><span>Hill-station round-trip charge</span><strong data-rg-price data-inr="2000">₹2000</strong></div>
         <div class="tariff-cta"><a href="#callback">Enquire Non-AC</a></div>
@@ -82,13 +82,13 @@
         <h3>AC Tempo Traveller</h3>
         <p class="tariff-subtitle">17 passenger capacity</p>
         <div class="tariff-package">
-          <small>Local package · 5 hours / 50 km</small>
+          <small>Local package · <span data-rg-fare-copy="localPackage">5 hours / 50 km</span></small>
           <strong data-rg-price data-inr="4500">₹4500</strong>
           <span>Local rental package</span>
         </div>
         <div class="tariff-divider"></div>
         <div class="tariff-row"><span>Extra hour</span><strong data-rg-price data-inr="550">₹550</strong></div>
-        <div class="tariff-row"><span>Outstation per km</span><strong><span data-rg-price data-inr="26">₹26</span> / km</strong></div>
+        <div class="tariff-row"><span>Outstation per km</span><strong><span data-rg-price data-rg-fare="extraNonac" data-inr="26">₹26</span> / km</strong></div>
         <div class="tariff-row"><span>Driver bata</span><strong data-rg-price data-inr="800">₹800</strong></div>
         <div class="tariff-row"><span>Hill-station round-trip charge</span><strong data-rg-price data-inr="2000">₹2000</strong></div>
         <div class="tariff-cta"><a href="#callback">Enquire AC</a></div>
@@ -108,12 +108,12 @@
       </article>
       <article class="condition-card">
         <small>Local package</small>
-        <strong>5 Hrs / 50 Km</strong>
-        <p>Non-AC <span data-rg-price data-inr="4000">₹4000</span> and AC <span data-rg-price data-inr="4500">₹4,500</span>.</p>
+        <strong><span data-rg-fare-copy="localPackage">5 Hrs / 50 Km</span></strong>
+        <p>Non-AC <span data-rg-price data-rg-fare="nonac" data-inr="4000">₹4000</span> and AC <span data-rg-price data-rg-fare="driverBata" data-inr="4500">₹4,500</span>.</p>
       </article>
     </div>
 
-    <div class="tariff-note">
+    <div class="tariff-note" data-rg-fare-copy="conditions">
       <strong>Important tariff conditions</strong><br>
       • Local package: 5 hours / 50 km.<br>
       • Extra-hour charges apply as listed above.<br>
