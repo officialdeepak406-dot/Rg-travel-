@@ -57,7 +57,7 @@
         </div>
 
         <div class="tariff-currency-row">
-          <p class="tariff-intro">
+          <p class="tariff-intro" data-rg-fare-copy="intro">
             Local package rates, extra-hour charges, driver bata and
             hill-station charges follow the same tariff structure as
             our other vehicle pages. Only the outstation per-kilometre
@@ -80,8 +80,8 @@
             <p class="tariff-subtitle">14 passenger capacity</p>
 
             <div class="tariff-package">
-              <small>Local package · 5 hours / 50 km</small>
-              <strong><span data-rg-price data-inr="2200">₹2,200</span></strong>
+              <small>Local package · <span data-rg-fare-copy="localPackage">5 hours / 50 km</span></small>
+              <strong><span data-rg-price data-rg-fare="localNonac" data-inr="2200">₹2,200</span></strong>
               <span>Local rental package</span>
             </div>
 
@@ -89,22 +89,22 @@
 
             <div class="tariff-row">
               <span>Extra hour</span>
-              <strong><span data-rg-price data-inr="400">₹400</span></strong>
+              <strong><span data-rg-price data-rg-fare="extraNonac" data-inr="400">₹400</span></strong>
             </div>
 
             <div class="tariff-row">
               <span>Outstation per km</span>
-              <strong><span data-rg-price data-inr="21">₹21</span> / km</strong>
+              <strong><span data-rg-price data-rg-fare="nonac" data-inr="21">₹21</span> / km</strong>
             </div>
 
             <div class="tariff-row">
               <span>Driver bata</span>
-              <strong><span data-rg-price data-inr="700">₹700</span></strong>
+              <strong><span data-rg-price data-rg-fare="driverBata" data-inr="700">₹700</span></strong>
             </div>
 
             <div class="tariff-row">
               <span>Hill-station charge</span>
-              <strong><span data-rg-price data-inr="1500">₹1,500</span></strong>
+              <strong><span data-rg-price data-rg-fare="hillStation" data-inr="1500">₹1,500</span></strong>
             </div>
 
             <div class="tariff-cta">
@@ -121,8 +121,8 @@
             <p class="tariff-subtitle">14 passenger capacity</p>
 
             <div class="tariff-package">
-              <small>Local package · 5 hours / 50 km</small>
-              <strong><span data-rg-price data-inr="2500">₹2,500</span></strong>
+              <small>Local package · <span data-rg-fare-copy="localPackage">5 hours / 50 km</span></small>
+              <strong><span data-rg-price data-rg-fare="localAc" data-inr="2500">₹2,500</span></strong>
               <span>Local rental package</span>
             </div>
 
@@ -130,22 +130,22 @@
 
             <div class="tariff-row">
               <span>Extra hour</span>
-              <strong><span data-rg-price data-inr="500">₹500</span></strong>
+              <strong><span data-rg-price data-rg-fare="extraAc" data-inr="500">₹500</span></strong>
             </div>
 
             <div class="tariff-row">
               <span>Outstation per km</span>
-              <strong><span data-rg-price data-inr="22">₹22</span> / km</strong>
+              <strong><span data-rg-price data-rg-fare="ac" data-inr="22">₹22</span> / km</strong>
             </div>
 
             <div class="tariff-row">
               <span>Driver bata</span>
-              <strong><span data-rg-price data-inr="700">₹700</span></strong>
+              <strong><span data-rg-price data-rg-fare="driverBata" data-inr="700">₹700</span></strong>
             </div>
 
             <div class="tariff-row">
               <span>Hill-station charge</span>
-              <strong><span data-rg-price data-inr="1500">₹1,500</span></strong>
+              <strong><span data-rg-price data-rg-fare="hillStation" data-inr="1500">₹1,500</span></strong>
             </div>
 
             <div class="tariff-cta">
@@ -161,7 +161,7 @@
 
           <article class="condition-card">
             <small>Driver allowance</small>
-            <strong><span data-rg-price data-inr="700">₹700</span></strong>
+            <strong><span data-rg-price data-rg-fare="driverBata" data-inr="700">₹700</span></strong>
             <p>
               Common driver bata rate for the vehicle categories.
               Confirm the applicable billing basis when booking.
@@ -170,7 +170,7 @@
 
           <article class="condition-card">
             <small>Hill-station charge</small>
-            <strong><span data-rg-price data-inr="1500">₹1,500</span></strong>
+            <strong><span data-rg-price data-rg-fare="hillStation" data-inr="1500">₹1,500</span></strong>
             <p>
               Common hill-station round-trip charge as per the
               supplied tariff. Confirm route applicability.
@@ -179,7 +179,7 @@
 
           <article class="condition-card">
             <small>Local package</small>
-            <strong>5 Hrs / 50 Km</strong>
+            <strong><span data-rg-fare-copy="localPackage">5 Hrs / 50 Km</span></strong>
             <p>
               Non-AC ₹2,200 and AC ₹2,500.
               Extra-hour rates are listed above.
@@ -188,7 +188,7 @@
 
         </div>
 
-        <div class="tariff-note">
+        <div class="tariff-note" data-rg-fare-copy="conditions">
           <strong>Important tariff conditions</strong><br>
           • Local package: 5 hours / 50 km.<br>
           • Extra-hour charges apply as listed above.<br>
