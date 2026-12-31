@@ -1,4 +1,4 @@
-const OWNER_WHATSAPP='919003085856';
+function applyVehicleTariff(rates){const leaf=location.pathname.split('/').pop(),key=leaf.split('-')[0],rate=Array.isArray(rates)?rates.find(x=>String(x.key)===key):null,section=document.querySelector('#tariff');if(!rate||!section)return;section.querySelectorAll('[data-rg-fare]').forEach(el=>{const value=Number(rate[el.dataset.rgFare]);if(!Number.isFinite(value))return;el.dataset.inr=String(value);el.textContent='₹'+value.toLocaleString('en-IN',{maximumFractionDigits:2});});section.querySelectorAll('[data-rg-fare-copy]').forEach(el=>{const key=el.dataset.rgFareCopy,value=key==='localPackage'?(rate.localHours+' hours / '+rate.localKm+' km'):rate[key];if(typeof value==='string'&&value.trim())el.textContent=value;});const note=section.querySelector('.tariff-note');if(note&&rate.conditions){const lines=rate.conditions.split(/\\n/).filter(Boolean);const strong=note.querySelector('strong')?.outerHTML||'<strong>Important tariff conditions</strong>';note.innerHTML=strong+'<br>• Local package: '+rate.localHours+' hours / '+rate.localKm+' km.<br>• Extra-hour charges apply as listed above.<br>• Outstation running is charged at the applicable per-kilometre rate.<br>• Driver bata: ₹'+Number(rate.driverBata).toLocaleString('en-IN')+'.<br>• Hill-station charge: ₹'+Number(rate.hillStation).toLocaleString('en-IN')+'.<br>• '+lines.map(s=>s.replace(/[&<>]/g,'')).join('<br>• ');}}const OWNER_WHATSAPP='919003085856';
 function toggleDetailMenu(){document.getElementById('detailMenu')?.classList.toggle('open')}
 function backToFleet(event){
   const sameSiteReferrer=(()=>{try{return document.referrer && new URL(document.referrer).origin===window.location.origin}catch{return false}})();
@@ -106,7 +106,8 @@ function startPreviewGallery(slider){
 document.querySelectorAll('[data-gallery-slider]').forEach(startPreviewGallery);
 function startGallery(el){const track=el.querySelector('.media-track');if(!track||track.scrollWidth<=track.clientWidth+5)return;let paused=false;let timer=setInterval(()=>{if(paused)return;let next=track.scrollLeft+track.clientWidth*.82;const max=track.scrollWidth-track.clientWidth;if(next>=max-8)next=0;track.scrollTo({left:next,behavior:'smooth'})},Number(el.dataset.autoplay||4200));el.addEventListener('mouseenter',()=>paused=true);el.addEventListener('mouseleave',()=>paused=false);el.addEventListener('touchstart',()=>paused=true,{passive:true});el.addEventListener('touchend',()=>setTimeout(()=>paused=false,1400),{passive:true});}
 document.querySelectorAll('.media-slider').forEach(startGallery);
-fetch('/data/site-content.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{
+fetch('/data/site-content.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(data=>{ applyVehicleTariff(data&&data.rates);
+
  const slug=location.pathname.split('/').pop().replace(/\.html$/,'');
  const trip=data&&data.images&&Array.isArray(data.images.signatureTrips)?data.images.signatureTrips.find(item=>item.slug===slug):null;
  if(!trip)return;
