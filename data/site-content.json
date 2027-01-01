@@ -703,8 +703,8 @@
     {
       "key": "17",
       "vehicle": "17 Seater Urbania",
-      "nonac": 25,
-      "ac": 26,
+      "nonac": 22,
+      "ac": 23,
       "localNonac": 4000,
       "localAc": 4500,
       "extraNonac": 450,
@@ -721,8 +721,8 @@
     {
       "key": "18",
       "vehicle": "18 Seater Tempo",
-      "nonac": 25,
-      "ac": 26,
+      "nonac": 22,
+      "ac": 23,
       "localNonac": 4000,
       "localAc": 4500,
       "extraNonac": 450,
@@ -739,8 +739,8 @@
     {
       "key": "21",
       "vehicle": "21 Seater Tempo",
-      "nonac": 24,
-      "ac": 28,
+      "nonac": 22,
+      "ac": 23,
       "localNonac": 4000,
       "localAc": 5000,
       "extraNonac": 500,
@@ -757,8 +757,8 @@
     {
       "key": "25",
       "vehicle": "25 Seater Tempo",
-      "nonac": 28,
-      "ac": 30,
+      "nonac": 22,
+      "ac": 23,
       "localNonac": 5000,
       "localAc": 5500,
       "extraNonac": 500,
