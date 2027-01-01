@@ -667,8 +667,8 @@
     {
       "key": "12",
       "vehicle": "12 Seater Urbania",
-      "nonac": 21,
-      "ac": 22,
+      "nonac": 22,
+      "ac": 23,
       "localNonac": 2200,
       "localAc": 2500,
       "extraNonac": 400,
@@ -685,8 +685,8 @@
     {
       "key": "14",
       "vehicle": "14 Seater Tempo",
-      "nonac": 21,
-      "ac": 22,
+      "nonac": 22,
+      "ac": 23,
       "localNonac": 2200,
       "localAc": 2500,
       "extraNonac": 400,
