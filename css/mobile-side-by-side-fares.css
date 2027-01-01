@@ -1,0 +1,105 @@
+/* Shared mobile-only side-by-side AC / Non-AC fare cards.
+   Desktop and tablet presentation are not changed. */
+@media (max-width: 650px) {
+  #tariff .tariff-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+    align-items: stretch !important;
+  }
+  #tariff .tariff-grid > .tariff-card {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    padding: 12px 10px !important;
+    border-radius: 14px !important;
+    overflow: hidden !important;
+  }
+  #tariff .tariff-card .tariff-label {
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+    margin-bottom: 5px !important;
+  }
+  #tariff .tariff-card h3 {
+    font-size: clamp(12px, 3.5vw, 14px) !important;
+    line-height: 1.25 !important;
+    overflow-wrap: anywhere;
+    margin: 0 0 6px !important;
+  }
+  #tariff .tariff-card .tariff-subtitle {
+    font-size: 10px !important;
+    line-height: 1.35 !important;
+    margin: 0 0 10px !important;
+  }
+  #tariff .tariff-card .tariff-package {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 6px !important;
+    padding: 10px 8px !important;
+    margin-bottom: 4px !important;
+    border-radius: 10px !important;
+  }
+  #tariff .tariff-card .tariff-package small,
+  #tariff .tariff-card .tariff-package > span {
+    font-size: 9px !important;
+    line-height: 1.35 !important;
+    overflow-wrap: anywhere;
+  }
+  #tariff .tariff-card .tariff-package strong {
+    display: block !important;
+    font-size: clamp(17px, 5vw, 21px) !important;
+    line-height: 1.15 !important;
+    text-align: left !important;
+    margin: 2px 0 !important;
+  }
+  #tariff .tariff-card .tariff-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    padding: 9px 1px !important;
+  }
+  #tariff .tariff-card .tariff-row > span {
+    font-size: 10px !important;
+    line-height: 1.3 !important;
+    overflow-wrap: anywhere;
+  }
+  #tariff .tariff-card .tariff-row > strong {
+    min-width: 0 !important;
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+    text-align: left !important;
+    overflow-wrap: anywhere;
+  }
+  #tariff .tariff-card .tariff-cta {
+    padding-top: 12px !important;
+    margin-top: auto !important;
+  }
+  #tariff .tariff-card .tariff-cta a {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-height: 40px !important;
+    height: auto !important;
+    padding: 8px 5px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    white-space: normal !important;
+    text-align: center !important;
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+  }
+  #tariff .tariff-conditions {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+@media (max-width: 360px) {
+  #tariff .tariff-grid { gap: 8px !important; }
+  #tariff .tariff-grid > .tariff-card { padding: 10px 8px !important; }
+  #tariff .tariff-card h3 { font-size: 12px !important; }
+  #tariff .tariff-card .tariff-row > span { font-size: 9px !important; }
+  #tariff .tariff-card .tariff-row > strong { font-size: 13px !important; }
+}
